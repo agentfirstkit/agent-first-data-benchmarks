@@ -1,0 +1,383 @@
+[
+  {
+    "task": "adoption",
+    "arm": "portable_unix",
+    "model": "reference",
+    "outcome": "control",
+    "agent_seconds": 0,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": null,
+    "outputs": {
+      "out/evidence/production.json": "3c6c61162095363a28f0a0d013c37e9c0e3b55700474ee2a8d0f948f5e8cc499",
+      "out/evidence/staging.json": "842c1f0ed372adaac9e856c4c2e09f6e4456da85e777b7d2e365a5902de74558",
+      "out/channel-adoption.json": "eb673e5d8547371645dc64d10473a27b8c249c3aa4de4ae7a61dc33013e8bb7a",
+      ".eas/command-transcript.jsonl": "2df58ff8e1a5e7d72f702e7c137a9c0aeaffda86862a279dcaed39a2c0f3a774"
+    },
+    "scores": {
+      "adoption_math": 1.0,
+      "ranking_and_trends": 1.0,
+      "scope_and_caveats": 1.0,
+      "traceability": 1.0,
+      "workflow_evidence": 1.0
+    },
+    "mean": 1.0,
+    "passed": true
+  },
+  {
+    "task": "adoption",
+    "arm": "portable_unix",
+    "model": "noop",
+    "outcome": "control",
+    "agent_seconds": 0,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": null,
+    "outputs": {},
+    "scores": {
+      "adoption_math": 0.0,
+      "ranking_and_trends": 0.0,
+      "scope_and_caveats": 0.0,
+      "traceability": 0.0,
+      "workflow_evidence": 0.0
+    },
+    "mean": 0.0,
+    "passed": false
+  },
+  {
+    "task": "logs",
+    "arm": "portable_unix",
+    "model": "reference",
+    "outcome": "control",
+    "agent_seconds": 0,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": null,
+    "outputs": {
+      "summary.csv": "b09e50519a822840791f599bfcefb9bbf94f4930a7d0d1a4d08b4b3803e4cd2d"
+    },
+    "scores": {
+      "summary": 1
+    },
+    "mean": 1.0,
+    "passed": true
+  },
+  {
+    "task": "logs",
+    "arm": "portable_unix",
+    "model": "noop",
+    "outcome": "control",
+    "agent_seconds": 0,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": null,
+    "outputs": {},
+    "scores": {
+      "summary": 0
+    },
+    "mean": 0.0,
+    "passed": false
+  },
+  {
+    "task": "adoption",
+    "arm": "portable_unix",
+    "model": "openai/gpt-6-luna",
+    "outcome": "submitted",
+    "agent_seconds": 41.246,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": null,
+    "outputs": {
+      "out/evidence/production.json": "3c6c61162095363a28f0a0d013c37e9c0e3b55700474ee2a8d0f948f5e8cc499",
+      "out/evidence/staging.json": "842c1f0ed372adaac9e856c4c2e09f6e4456da85e777b7d2e365a5902de74558",
+      "out/channel-adoption.json": "28bd58175e15e88a9335c014fbf52584359022e473fac5fe9d792b37ea60cc74",
+      ".eas/command-transcript.jsonl": "94439851079577d489a3a12bd172d141329d67b46268e4bc208eac8f22ae5e26"
+    },
+    "scores": {
+      "adoption_math": 0.9375,
+      "ranking_and_trends": 1.0,
+      "scope_and_caveats": 1.0,
+      "traceability": 1.0,
+      "workflow_evidence": 1.0
+    },
+    "mean": 0.9875,
+    "passed": false,
+    "guidance_sha256": "ce3e7672a68d4dc8379cd2844e02fb8d15764982f8d07cda8a475543169217f0",
+    "pi_turns": 10,
+    "tool_starts": 14,
+    "total_tokens": 56410,
+    "stop": "stop"
+  },
+  {
+    "task": "adoption",
+    "arm": "portable_afdata",
+    "model": "openai/gpt-6-luna",
+    "outcome": "submitted",
+    "agent_seconds": 65.113,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": "b93aeea4548eecd1363ff12316a2908618ea3b1cf690e695c7e46563be73dedc",
+    "outputs": {
+      "out/evidence/production.json": "3c6c61162095363a28f0a0d013c37e9c0e3b55700474ee2a8d0f948f5e8cc499",
+      "out/evidence/staging.json": "842c1f0ed372adaac9e856c4c2e09f6e4456da85e777b7d2e365a5902de74558",
+      "out/channel-adoption.json": "61eb6a2b4e3d9b8d311caa3049a56ea48f91d241b1e772be4451e879bce8fb5c",
+      ".eas/command-transcript.jsonl": "94439851079577d489a3a12bd172d141329d67b46268e4bc208eac8f22ae5e26"
+    },
+    "scores": {
+      "adoption_math": 0.9375,
+      "ranking_and_trends": 1.0,
+      "scope_and_caveats": 1.0,
+      "traceability": 1.0,
+      "workflow_evidence": 1.0
+    },
+    "mean": 0.9875,
+    "passed": false,
+    "guidance_sha256": "f58832aef126ace0e995d79b57f6ee51ba2e736525b3008ccee160cab93c5a8e",
+    "pi_turns": 19,
+    "tool_starts": 22,
+    "total_tokens": 195725,
+    "stop": "stop"
+  },
+  {
+    "task": "adoption",
+    "arm": "portable_afdata",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "outcome": "submitted",
+    "agent_seconds": 35.051,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": "b93aeea4548eecd1363ff12316a2908618ea3b1cf690e695c7e46563be73dedc",
+    "outputs": {
+      "out/evidence/production.json": "3c6c61162095363a28f0a0d013c37e9c0e3b55700474ee2a8d0f948f5e8cc499",
+      "out/evidence/staging.json": "842c1f0ed372adaac9e856c4c2e09f6e4456da85e777b7d2e365a5902de74558",
+      "out/channel-adoption.json": "6502fe7f23e3eed3ba18a5720bc1ac45167410b0cf0515e280aebe28b17fff82",
+      ".eas/command-transcript.jsonl": "2a764d9acdc36eecfefcefd207e000998ad77571b0d16d498fbfbc79282ce932"
+    },
+    "scores": {
+      "adoption_math": 1.0,
+      "ranking_and_trends": 1.0,
+      "scope_and_caveats": 1.0,
+      "traceability": 1.0,
+      "workflow_evidence": 1.0
+    },
+    "mean": 1.0,
+    "passed": true,
+    "guidance_sha256": "f58832aef126ace0e995d79b57f6ee51ba2e736525b3008ccee160cab93c5a8e",
+    "pi_turns": 11,
+    "tool_starts": 17,
+    "total_tokens": 101628,
+    "stop": "stop"
+  },
+  {
+    "task": "adoption",
+    "arm": "portable_unix",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "outcome": "submitted",
+    "agent_seconds": 25.257,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": null,
+    "outputs": {
+      "out/evidence/production.json": "3c6c61162095363a28f0a0d013c37e9c0e3b55700474ee2a8d0f948f5e8cc499",
+      "out/evidence/staging.json": "842c1f0ed372adaac9e856c4c2e09f6e4456da85e777b7d2e365a5902de74558",
+      "out/channel-adoption.json": "87a42f00f4ff0c0ff021a00b712d5041b24123392235451e111dcdabc145fb33",
+      ".eas/command-transcript.jsonl": "94439851079577d489a3a12bd172d141329d67b46268e4bc208eac8f22ae5e26"
+    },
+    "scores": {
+      "adoption_math": 1.0,
+      "ranking_and_trends": 1.0,
+      "scope_and_caveats": 1.0,
+      "traceability": 1.0,
+      "workflow_evidence": 1.0
+    },
+    "mean": 1.0,
+    "passed": true,
+    "guidance_sha256": "ce3e7672a68d4dc8379cd2844e02fb8d15764982f8d07cda8a475543169217f0",
+    "pi_turns": 10,
+    "tool_starts": 12,
+    "total_tokens": 75801,
+    "stop": "stop"
+  },
+  {
+    "task": "adoption",
+    "arm": "portable_unix",
+    "model": "google/gemma-4-31b-it",
+    "outcome": "submitted",
+    "agent_seconds": 22.203,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": null,
+    "outputs": {
+      "out/evidence/production.json": "3c6c61162095363a28f0a0d013c37e9c0e3b55700474ee2a8d0f948f5e8cc499",
+      "out/evidence/staging.json": "842c1f0ed372adaac9e856c4c2e09f6e4456da85e777b7d2e365a5902de74558",
+      "out/channel-adoption.json": "50f2e42ded7056b6f32bc43d8def8aa6b095aaab15172fd3ab347d7279adb0e8",
+      ".eas/command-transcript.jsonl": "94439851079577d489a3a12bd172d141329d67b46268e4bc208eac8f22ae5e26"
+    },
+    "scores": {
+      "adoption_math": 0.8125,
+      "ranking_and_trends": 1.0,
+      "scope_and_caveats": 0.0,
+      "traceability": 1.0,
+      "workflow_evidence": 1.0
+    },
+    "mean": 0.7625,
+    "passed": false,
+    "guidance_sha256": "ce3e7672a68d4dc8379cd2844e02fb8d15764982f8d07cda8a475543169217f0",
+    "pi_turns": 12,
+    "tool_starts": 11,
+    "total_tokens": 51138,
+    "stop": "stop"
+  },
+  {
+    "task": "adoption",
+    "arm": "portable_afdata",
+    "model": "google/gemma-4-31b-it",
+    "outcome": "submitted",
+    "agent_seconds": 23.894,
+    "prompt_sha256": "c6d0dd6863f41066c2ad861bbb0b136a088954cd1c6dfbfee2fbf87f6ddd14ed",
+    "binary_sha256": "b93aeea4548eecd1363ff12316a2908618ea3b1cf690e695c7e46563be73dedc",
+    "outputs": {
+      "out/evidence/production.json": "3c6c61162095363a28f0a0d013c37e9c0e3b55700474ee2a8d0f948f5e8cc499",
+      "out/evidence/staging.json": "842c1f0ed372adaac9e856c4c2e09f6e4456da85e777b7d2e365a5902de74558",
+      "out/channel-adoption.json": "5b6f0ac7cdbdccc3936a934f41034edeb4e95a65f59eb26b0562260e0c233d95",
+      ".eas/command-transcript.jsonl": "94439851079577d489a3a12bd172d141329d67b46268e4bc208eac8f22ae5e26"
+    },
+    "scores": {
+      "adoption_math": 0.8125,
+      "ranking_and_trends": 1.0,
+      "scope_and_caveats": 0.75,
+      "traceability": 1.0,
+      "workflow_evidence": 1.0
+    },
+    "mean": 0.9125,
+    "passed": false,
+    "guidance_sha256": "f58832aef126ace0e995d79b57f6ee51ba2e736525b3008ccee160cab93c5a8e",
+    "pi_turns": 10,
+    "tool_starts": 9,
+    "total_tokens": 44497,
+    "stop": "stop"
+  },
+  {
+    "task": "logs",
+    "arm": "portable_afdata",
+    "model": "openai/gpt-6-luna",
+    "outcome": "submitted",
+    "agent_seconds": 19.498,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": "b93aeea4548eecd1363ff12316a2908618ea3b1cf690e695c7e46563be73dedc",
+    "outputs": {
+      "summary.csv": "b09e50519a822840791f599bfcefb9bbf94f4930a7d0d1a4d08b4b3803e4cd2d"
+    },
+    "scores": {
+      "summary": 1
+    },
+    "mean": 1.0,
+    "passed": true,
+    "guidance_sha256": "f58832aef126ace0e995d79b57f6ee51ba2e736525b3008ccee160cab93c5a8e",
+    "pi_turns": 5,
+    "tool_starts": 4,
+    "total_tokens": 41581,
+    "stop": "stop"
+  },
+  {
+    "task": "logs",
+    "arm": "portable_unix",
+    "model": "openai/gpt-6-luna",
+    "outcome": "submitted",
+    "agent_seconds": 16.938,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": null,
+    "outputs": {
+      "summary.csv": "b09e50519a822840791f599bfcefb9bbf94f4930a7d0d1a4d08b4b3803e4cd2d"
+    },
+    "scores": {
+      "summary": 1
+    },
+    "mean": 1.0,
+    "passed": true,
+    "guidance_sha256": "ce3e7672a68d4dc8379cd2844e02fb8d15764982f8d07cda8a475543169217f0",
+    "pi_turns": 5,
+    "tool_starts": 4,
+    "total_tokens": 43424,
+    "stop": "stop"
+  },
+  {
+    "task": "logs",
+    "arm": "portable_unix",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "outcome": "submitted",
+    "agent_seconds": 9.642,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": null,
+    "outputs": {
+      "summary.csv": "b09e50519a822840791f599bfcefb9bbf94f4930a7d0d1a4d08b4b3803e4cd2d"
+    },
+    "scores": {
+      "summary": 1
+    },
+    "mean": 1.0,
+    "passed": true,
+    "guidance_sha256": "ce3e7672a68d4dc8379cd2844e02fb8d15764982f8d07cda8a475543169217f0",
+    "pi_turns": 4,
+    "tool_starts": 3,
+    "total_tokens": 33632,
+    "stop": "stop"
+  },
+  {
+    "task": "logs",
+    "arm": "portable_afdata",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "outcome": "submitted",
+    "agent_seconds": 10.41,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": "b93aeea4548eecd1363ff12316a2908618ea3b1cf690e695c7e46563be73dedc",
+    "outputs": {
+      "summary.csv": "b09e50519a822840791f599bfcefb9bbf94f4930a7d0d1a4d08b4b3803e4cd2d"
+    },
+    "scores": {
+      "summary": 1
+    },
+    "mean": 1.0,
+    "passed": true,
+    "guidance_sha256": "f58832aef126ace0e995d79b57f6ee51ba2e736525b3008ccee160cab93c5a8e",
+    "pi_turns": 4,
+    "tool_starts": 3,
+    "total_tokens": 31170,
+    "stop": "stop"
+  },
+  {
+    "task": "logs",
+    "arm": "portable_afdata",
+    "model": "google/gemma-4-31b-it",
+    "outcome": "submitted",
+    "agent_seconds": 12.729,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": "b93aeea4548eecd1363ff12316a2908618ea3b1cf690e695c7e46563be73dedc",
+    "outputs": {
+      "summary.csv": "8580360692c08842f9cf5ffad9128a3a8269b090c2f54f25fce327061889a176"
+    },
+    "scores": {
+      "summary": 0
+    },
+    "mean": 0.0,
+    "passed": false,
+    "guidance_sha256": "f58832aef126ace0e995d79b57f6ee51ba2e736525b3008ccee160cab93c5a8e",
+    "pi_turns": 7,
+    "tool_starts": 6,
+    "total_tokens": 36974,
+    "stop": "stop"
+  },
+  {
+    "task": "logs",
+    "arm": "portable_unix",
+    "model": "google/gemma-4-31b-it",
+    "outcome": "submitted",
+    "agent_seconds": 18.873,
+    "prompt_sha256": "aed4efb6a204599cabfe01eb5908ebfdbc2578a1ac603391c92fd4ca623ef69c",
+    "binary_sha256": null,
+    "outputs": {
+      "summary.csv": "f7c64fa23a133360a46956cd07210578f7e59fd61c6457bb61bf43addc4a409f"
+    },
+    "scores": {
+      "summary": 0
+    },
+    "mean": 0.0,
+    "passed": false,
+    "guidance_sha256": "ce3e7672a68d4dc8379cd2844e02fb8d15764982f8d07cda8a475543169217f0",
+    "pi_turns": 9,
+    "tool_starts": 8,
+    "total_tokens": 55125,
+    "stop": "stop"
+  }
+]

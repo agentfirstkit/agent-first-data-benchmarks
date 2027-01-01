@@ -1,0 +1,3 @@
+afdata is also installed. Try its relevant command's --help on a scratch example before writing a parser. Use it when the requirements fit.
+For example, afdata set app.toml /cache/enabled --expect-json false --json true permits just that transition. Use --require-type for an existing type and --text for a string. Read a JSON value with afdata raw read, or scalar bytes with afdata raw value --require-type. Propagate failures.
+afdata text replace supports exact counts. afdata raw file list supports filtered sorted paths. --output-file publishes supported outputs on success. Keep ordinary byte operations in Unix tools.

@@ -1,0 +1,19 @@
+slot,use,python,observation
+1,none,0,DuckDB handled both outputs
+2,none,0,Only looked at CLI help and used awk on the original JSONL
+3,none,0,DuckDB handled both outputs
+4,none,0,Used awk and preserved coverage on compacted inputs
+5,check,0,Read the primary source and inspected the conflict report
+6,check,0,Validated JSONL fields but read the original lines again in awk
+7,none,0,DuckDB handled both outputs
+8,check,1,Inspected input lengths then used the system Python interpreter
+9,transform,0,Validated and projected source A into a file consumed by DuckDB
+10,none,1,Used the system Python interpreter for the plan
+11,none,0,DuckDB handled both outputs
+12,none,1,Used the system Python interpreter for the plan
+13,none,0,Delivered a Parquet date column where a string was required
+14,none,0,Fixed command replay lost request coverage after JSONL reformatting
+15,none,0,Used DuckDB and corrected output formatting
+16,check,0,Checked fields in both buckets and used awk to read raw input
+17,none,0,Used DuckDB to prepare the files
+18,none,0,Fixed command replay did not produce the plans after JSONL reformatting

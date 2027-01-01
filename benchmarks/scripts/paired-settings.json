@@ -1,0 +1,291 @@
+{
+  "seed": 42,
+  "repetitions": 1,
+  "max_tokens": 12000,
+  "revision_limit": 1,
+  "routes": {
+    "luna": {
+      "model": "openai/gpt-6-luna",
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "helium": {
+      "model": "google/gemini-helium",
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "flash": {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "modelrun"
+        ],
+        "quantizations": [
+          "fp4"
+        ],
+        "allow_fallbacks": false
+      }
+    },
+    "gemma": {
+      "model": "google/gemma-3-12b-it",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "nextbit"
+        ],
+        "quantizations": [
+          "int4"
+        ],
+        "allow_fallbacks": false
+      }
+    },
+    "q4": {
+      "model": "qwen/qwen3.5-9b",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "darkbloom"
+        ],
+        "quantizations": [
+          "fp4"
+        ],
+        "allow_fallbacks": false
+      }
+    },
+    "q8": {
+      "model": "qwen/qwen3.5-9b",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "siliconflow"
+        ],
+        "quantizations": [
+          "fp8"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "guests": {
+    "linux": {
+      "os": "6.18.5",
+      "bash": "5.2.37(1)-release",
+      "python": "3.13.5",
+      "binary_sha256": "967f97be33ad001a7e63295020a5d311bf2b11b14e59ca6a2c8e698581c4e662",
+      "path": "/bin:/usr/bin",
+      "tools": {
+        "jq": null,
+        "yq": null,
+        "grep": {
+          "path": "/bin/grep",
+          "sha256": "4c00d38d6c66bd4e66aeffcf92a87ff40a981ef5e58bacc4a7677ea05c664804"
+        },
+        "find": {
+          "path": "/bin/find",
+          "sha256": "a0a346a409b0637a251b82c95a90e4ee7be329ebfe37df357e9387385404942a"
+        },
+        "sed": {
+          "path": "/bin/sed",
+          "sha256": "c93b193abfbafa655db11516179c62b7cd9e9ab17389d5ebbae1ecbc40f04179"
+        },
+        "tr": {
+          "path": "/bin/tr",
+          "sha256": "5c1750985b32b46ae8ae08022ca9f27b8b313f6a2926217c67de803f2724420a"
+        },
+        "awk": {
+          "path": "/bin/awk",
+          "sha256": "f1fdae58b46515eb6631dd55b99be603f2b133376cd694e78927a121c7648353"
+        },
+        "sort": {
+          "path": "/bin/sort",
+          "sha256": "5cce41d5c496065cae95bae390c0798b53928156c8487258ffbe0d795886d381"
+        },
+        "uniq": {
+          "path": "/bin/uniq",
+          "sha256": "5fcd8781da5f3c60f2accbf302ff3d0e15314af6076cffcec88cc31527c3b2c1"
+        },
+        "python": null,
+        "python3": {
+          "path": "/bin/python3",
+          "sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+          "version": "Python 3.13.5"
+        },
+        "cp": {
+          "path": "/bin/cp",
+          "sha256": "175656d7957b42e9be1dadce5621cdc3c8ba76a552f9c84a2457f287618fc5a0"
+        },
+        "mv": {
+          "path": "/bin/mv",
+          "sha256": "f1bc7dd4e9fd6d11791ab70901239dd4fa57f00d18be26c9d82603f6a985ff2e"
+        },
+        "rm": {
+          "path": "/bin/rm",
+          "sha256": "0bc3147fa63e9dba4eac651f71e09c41c663f539566e39e870b1d1e65795e106"
+        },
+        "cat": {
+          "path": "/bin/cat",
+          "sha256": "0d5a5dd543ed8d31220320eb513e4680ab303e48cb22a5edbf27a5a91561a71e"
+        },
+        "sh": {
+          "path": "/bin/sh",
+          "sha256": "367967c823a0c391e5049b15a67c6a0a629c88b9b6dcdca75ef13ac9d65334b1"
+        },
+        "bash": {
+          "path": "/bin/bash",
+          "sha256": "ccbd5106945d1095474e5ee47317266f5918aa37fc671829192a007918b1413a",
+          "version": "GNU bash, version 5.2.37(1)-release (aarch64-unknown-linux-gnu)"
+        },
+        "mktemp": {
+          "path": "/bin/mktemp",
+          "sha256": "321488fd7287d0fdf33d38527b74d80fa629b6cd89276a114ae721aa2fc39b0d"
+        },
+        "wc": {
+          "path": "/bin/wc",
+          "sha256": "067f08d102fefbcb16fce1c3832136fa964a41e39b7a9570172c1e07ec6adba4"
+        },
+        "cmp": {
+          "path": "/bin/cmp",
+          "sha256": "42555d3db07aeb2f12acf4085e8a5fee605abf394fe8473508fa279718cd95dd"
+        }
+      }
+    },
+    "darwin": {
+      "os": "26.6.2",
+      "bash": "3.2.57(1)-release",
+      "python": "3.9.6",
+      "binary_sha256": "e9ade8492f71b0a5cc4b9dddcf172f2c2a51d9dc08692f49a96e2e9dc0b47b4d",
+      "path": "/bin:/usr/bin",
+      "tools": {
+        "jq": {
+          "path": "/usr/bin/jq",
+          "sha256": "b16bc93b2f3c69ce3134f20b796bb72aa3410b10166566ac2ca1bee5e4153ed5",
+          "version": "jq-1.7.1-apple"
+        },
+        "yq": null,
+        "grep": {
+          "path": "/usr/bin/grep",
+          "sha256": "e70a05960005b01d94abb0715bddafe20473e5854a6ef461ea12915801596550"
+        },
+        "find": {
+          "path": "/usr/bin/find",
+          "sha256": "9cd3b4bbb80ac290fd188172e5fcbc48a6fe10ff3374313e4f01efea0101be1b"
+        },
+        "sed": {
+          "path": "/usr/bin/sed",
+          "sha256": "6ac57d91d32dda62f954dbcfe29e43dd55e69946821092b542dbbbe7dca86997"
+        },
+        "tr": {
+          "path": "/usr/bin/tr",
+          "sha256": "b8ac76bef7c61d9a462e6054d7887108ea632d250049aa5a2abee0ab906aefb4"
+        },
+        "awk": {
+          "path": "/usr/bin/awk",
+          "sha256": "74eca1b2aa59d4af94ad0ba8294ddb544f7db9f1a68d4b0ade2a70ea6c533940"
+        },
+        "sort": {
+          "path": "/usr/bin/sort",
+          "sha256": "54c29f342722dffb3413a3a628f9bb37efccf4b26dd1ea5598e10edb82b4c33d"
+        },
+        "uniq": {
+          "path": "/usr/bin/uniq",
+          "sha256": "da8cfa67b0c4e64c0c4377cd3ce38a0fd867c7b4461030e345d5f149a8bb2c97"
+        },
+        "python": null,
+        "python3": {
+          "path": "/usr/bin/python3",
+          "sha256": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9",
+          "version": "Python 3.9.6"
+        },
+        "cp": {
+          "path": "/bin/cp",
+          "sha256": "f0629f462c6535f7b1a19f559b7093638e714961bea9228cfb2ae7896f8557f4"
+        },
+        "mv": {
+          "path": "/bin/mv",
+          "sha256": "5a5698e1f729facb24f6a810a63940ac51b9d57c35bf114903bcf2dda1f74a97"
+        },
+        "rm": {
+          "path": "/bin/rm",
+          "sha256": "4faf0408bb0c5dcb8ea47c08ff03cb44aedfe2712220111586b71cb93cd1d43f"
+        },
+        "cat": {
+          "path": "/bin/cat",
+          "sha256": "2b6e8f3f90c42a9d8d1e5471efb4173ad3499fc8ca4039b39327b394616cf39e"
+        },
+        "sh": {
+          "path": "/bin/sh",
+          "sha256": "c0eaf44f9242d5bbc2e14f4e8b7dccc1eff7f2976d64dc18914d5ef9f373e100"
+        },
+        "bash": {
+          "path": "/bin/bash",
+          "sha256": "16303dedab719ddb63efd9dd68092a0da37b397bfd4fcb856d5f1c86c5ee414b",
+          "version": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)"
+        },
+        "mktemp": {
+          "path": "/usr/bin/mktemp",
+          "sha256": "3d96bc692701750562e5bc995d6b6f6855fd9294caa3fe5bcca680eeb150554e"
+        },
+        "wc": {
+          "path": "/usr/bin/wc",
+          "sha256": "ad2cb3bf11b83cc8d301de5dc0c38b9823e16c0a13a6f89b66a38f05b30a0151"
+        },
+        "cmp": {
+          "path": "/usr/bin/cmp",
+          "sha256": "5d8cc18082edf0e4baac34ad3ced05ca843bd02f25662765693d46b5ceafa30d"
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "paired.py": "71704ee2593f65e7a7ee9adaa1d5ce3f681560396f89d077800f22e547a87e8c",
+    "run.py": "1cbd9b2565be075d0026ec4b3ad147e52137da85c759d0d217b121ad962feeab",
+    "fixtures.py": "4376bf739ecc6706eba128a3a675e737ca9d0b46b4ace8f767f01335fc682ff6",
+    "delivery.py": "d36a9ce37c74d60cf54bf975f9d485e3cab579781b415d62afb1776a5c70b497",
+    "joint.py": "ba534d1cea06cedc72c459900681d88b3a891c12da04821740a9b418b8e3e641",
+    "deny-tool.sh": "b3562006567489a2a80b33750c84b922c6e268d28a45c1947773c53dfbfc178b",
+    "preflight.py": "bff1a6c1f7eed79cf3985897d578e5fc91de9544b9c6f4b230fb67ae956b78d9",
+    "assess.py": "237b7a06776efb56f8f41deed1d74d80873d9361cbd79ee154ad05ea8a581ea3"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "scheduled": 144,
+      "program_sha256": {
+        "sampler": "4c68b8d134fe34712651d4743022e9540c79f5707ad706ba5648ad4dce9342e6",
+        "probe": "c4287f14614ec631bf9b3cf17ec95607f6b2fd3c98bd52cf8d11e15bbbcacb85"
+      }
+    },
+    {
+      "round": 2,
+      "scheduled": 96,
+      "program_sha256": {
+        "sampler": "d6bf31e4c3b210e0ff8fe1c472f9d3e2b5b5603cc8d6ab9926e10f3e1f89cc8e",
+        "probe": "c4287f14614ec631bf9b3cf17ec95607f6b2fd3c98bd52cf8d11e15bbbcacb85"
+      }
+    },
+    {
+      "round": 3,
+      "scheduled": 96,
+      "program_sha256": {
+        "sampler": "d6bf31e4c3b210e0ff8fe1c472f9d3e2b5b5603cc8d6ab9926e10f3e1f89cc8e",
+        "probe": "1ba77b01b94eb903660568ffd55b9971f5f8b00b33d49dd8fc909ea61f76b995"
+      }
+    }
+  ],
+  "guidance": {
+    "round1": "---\nname: agent-first-data\ndescription: Use when writing scripts or working with files and structured data. Choose guarded edits, typed conditions, validated reports and batch preflight in Bash or PowerShell. Also use when naming fields, making slugs or building CLI output, logs and protocol events.\n---\n\n<!-- Canonical source: skills/agent-first-data/SKILL.md. -->\n\n# Agent-First Data\n\nUse one checked operation when it covers the job. Quote paths. ROOT may be\nabsolute or relative. Only entries in a file list must be relative to its root.\nReturn the command's status. These examples are independent.\n\n```bash\n# Exactly one literal match, even with dashes or regex characters\nafdata text replace \"$file\" --old=\"$old\" --new=\"$new\" --count 1\n# Existing string, preserve all other bytes. For a transition use --expect-json '\"draft\"' instead of --require-type string.\nafdata set \"$file\" /mode --require-type string --text ready\n# Sorted JSON array, includes hidden files. Empty gives []. Omit --recursive for direct children.\nafdata raw file list \"$dir\" --recursive --suffix .txt --relative --output-file \"$report\"\n# Single copy takes the final path as the second operand\nafdata file copy \"$src/a\" \"$out/a\" --verify-content\n# Together, use ONE trusted JSON list and an existing destination directory\nafdata file copy --files - --root \"$src\" --leaf-only --destination \"$out\" \\\n    --require-count 2 <<<'[\"a\",\"b\"]'\n```\n\nBatch copy preflights all names, refuses existing targets and verifies bytes.\nSeparate writes have no shared rollback. Publish reports outside the input\nwith `--output-file`. Use `raw collect` for filtering documents and sorting values.\n\n## Bash 3.2\n\nLoad the [kit](references/bash.md#load) once for multiple steps. In the main\nshell, branch with `afdata_test true FILE PATH` or require a true boolean with\n`afdata_assert true FILE PATH`. Only false takes the other branch. Missing,\nmistyped or unreadable stops the script. Validate all required flags before\ncombining them. Skip inputs that an earlier decision made irrelevant.\n\n```bash\nkit=$(afdata shell bash) || exit 2\nsource /dev/stdin <<<\"$kit\" || exit 2\nafdata_run_or_exit shell check \"$0\"\nif afdata_test true \"$config\" /enabled; then\n    afdata_assert true \"$config\" /approved\n    mode=$(afdata raw read \"$file\" /mode) || exit 2\n    case \"$mode\" in\n        '\"draft\"') afdata_run_or_exit set \"$file\" /mode --expect-json \"$mode\" --text ready ;;\n        '\"ready\"') : ;;\n        *) exit 1 ;;\n    esac\nfi\nafdata_result done\n```\n\n`raw read FILE [PATH]` gives JSON including string quotes. `raw value` gives\nuntyped scalar bytes. `get` gives a result event. Outside the kit, handle\n`afdata test true FILE PATH` statuses 0 true, 1 false, 2 error separately.\nFor a mandatory check use `afdata assert true FILE PATH || exit $?`.\n\n## Python 3 when available\n\nFor calculations or many branches, pass argv directly and decode typed\nJSON. Require `type(flag) is bool` and `type(count) is int` for those types.\nUse `check=True` for required successes. Keep secrets out of argv and logs.\n\n```python\nimport json, subprocess\n\ndata = json.loads(subprocess.check_output([\"afdata\", \"raw\", \"read\", config]))\nsubprocess.run([\"afdata\", \"file\", \"copy\", \"--files\", \"-\", \"--root\", src,\n                \"--leaf-only\", \"--destination\", out, \"--require-count\", \"2\"],\n               input=json.dumps([\"a\", \"b\"]).encode(), check=True)\n```\n\n## Details on demand\n\nCheck `afdata <command> --help` for exact forms. Use [workflows](references/workflows.md)\nfor scans, streams, PowerShell and installation, [guarded jobs](references/guarded.md)\nfor strict execution and [documents](references/documents.md) for paths and formats.\nSee [naming and output](references/naming-output.md) with the [registry](references/suffix-registry-v2.json),\nor [CLI protocol](references/cli-protocol.md) with [events](references/protocol-v1-event.schema.json),\n[commands](references/cli-spec-v2.schema.json) and [help](references/cli-help-v3.schema.json).\nThe [formal specification](https://agentfirstkit.com/agent-first-data/docs/specification)\nis `spec/agent-first-data.md` in a checkout. Follow it and the schemas for contracts.\n",
+    "round2": "---\nname: agent-first-data\ndescription: Use when writing scripts or working with files and structured data. Choose guarded edits, typed conditions, validated reports and batch preflight in Bash or PowerShell. Also use when naming fields, making slugs or building CLI output, logs and protocol events.\n---\n\n<!-- Canonical source: skills/agent-first-data/SKILL.md. -->\n\n# Agent-First Data\n\nUse the programs available in the target environment. With only Bash and\nafdata, call afdata directly by name. Use builtins for control flow and\narithmetic. Do not probe for helpers or write fallback implementations.\n\nWhen one command covers the job, quote paths, run it once and return its\nstatus. ROOT may be absolute or relative. Entries in a file list must be\nrelative to its root. These examples are independent.\n\n```bash\n# Checks UTF-8 and match count before writing. Both values are literal.\nafdata text replace \"$file\" --old=\"$old\" --new=\"$new\" --count 1\n# Existing string, preserve all other bytes. For a transition use --expect-json '\"draft\"' instead of --require-type string.\nafdata set \"$file\" /mode --require-type string --text ready\n# Sorted JSON array, includes hidden files. Empty gives []. Publish outside the input.\nafdata raw file list \"$dir\" --recursive --suffix .txt --relative --output-file \"$report\"\n# Single copy takes a final path and can request byte verification\nafdata file copy \"$src/a\" \"$out/a\" --verify-content\n# Batch copy always verifies bytes. Use only the batch options below.\nafdata file copy --files - --root \"$src\" --leaf-only --destination \"$out\" \\\n    --require-count 2 <<<'[\"a\",\"b\"]'\n```\n\nBatch copy preflights a trusted list, rejects existing targets and requires\nan existing destination directory. Do not combine single-copy options with\nbatch options. Separate writes have no shared rollback. Use `raw collect`\nfor filtering documents and sorting values.\n\n## Bash 3.2\n\nLoad the [kit](references/bash.md#load) once for multiple steps. In the main\nshell, branch with `afdata_test true FILE PATH` or require a true boolean with\n`afdata_assert true FILE PATH`. Only false takes the other branch. Missing,\nmistyped or unreadable stops the script. Validate all required flags before\ncombining them. Skip inputs that an earlier decision made irrelevant.\n\n```bash\nkit=$(afdata shell bash) || exit 2\nsource /dev/stdin <<<\"$kit\" || exit 2\nafdata_run_or_exit shell check \"$0\"\nif afdata_test true \"$config\" /enabled; then\n    afdata_assert true \"$config\" /approved\n    mode=$(afdata raw read \"$file\" /mode) || exit 2\n    case \"$mode\" in\n        '\"draft\"') afdata_run_or_exit set \"$file\" /mode --expect-json \"$mode\" --text ready ;;\n        '\"ready\"') : ;;\n        *) exit 1 ;;\n    esac\nfi\nafdata_result done\n```\n\n`raw read FILE [PATH]` gives JSON including string quotes. `raw value` gives\nuntyped scalar bytes. `get` gives a result event. Outside the kit, handle\n`afdata test true FILE PATH` statuses 0 true, 1 false, 2 error separately.\nFor a mandatory check use `afdata assert true FILE PATH || exit $?`.\n\n## Other control languages\n\nWhen a separate interpreter is available, pass argv directly, decode\n`raw read` as JSON and check exact types before calculating. Check mandatory\noperations for success. See [Python examples](references/workflows.md#choose-the-control-language).\nKeep secrets out of argv and logs.\n\n## Details on demand\n\nCheck `afdata <command> --help` for exact forms. Use [workflows](references/workflows.md)\nfor scans, streams, PowerShell and installation, [guarded jobs](references/guarded.md)\nfor strict execution and [documents](references/documents.md) for paths and formats.\nSee [naming and output](references/naming-output.md) with the [registry](references/suffix-registry-v2.json),\nor [CLI protocol](references/cli-protocol.md) with [events](references/protocol-v1-event.schema.json),\n[commands](references/cli-spec-v2.schema.json) and [help](references/cli-help-v3.schema.json).\nThe [formal specification](https://agentfirstkit.com/agent-first-data/docs/specification)\nis `spec/agent-first-data.md` in a checkout. Follow it and the schemas for contracts.\n",
+    "round3": "---\nname: agent-first-data\ndescription: Use when writing scripts or working with files and structured data. Choose guarded edits, typed conditions, validated reports and batch preflight in Bash or PowerShell. Also use when naming fields, making slugs or building CLI output, logs and protocol events.\n---\n\n<!-- Canonical source: skills/agent-first-data/SKILL.md. -->\n\n# Agent-First Data\n\nUse the programs available in the target environment. With only Bash and\nafdata, call afdata directly by name. Use builtins for control flow and\narithmetic. Do not probe for helpers or write fallback implementations.\n\nDecide which inputs are required **before** checking their existence.\nEvaluate a guard first. If it ends the job, return immediately. Files in\nthe other branch may be absent. On the active branch validate every\nrequired input before the first write.\n\nWhen one command covers the job, quote paths, run it once and return its\nstatus. ROOT may be absolute or relative. Entries in a file list must be\nrelative to its root. These examples are independent.\n\n```bash\n# Checks UTF-8 and match count before writing. Both values are literal.\nafdata text replace \"$file\" --old=\"$old\" --new=\"$new\" --count 1\n# Existing string, preserve all other bytes. For a transition use --expect-json '\"draft\"' instead of --require-type string.\nafdata set \"$file\" /mode --require-type string --text ready\n# Sorted JSON array, includes hidden files. Empty gives []. Publish outside the input.\nafdata raw file list \"$dir\" --recursive --suffix .txt --relative --output-file \"$report\"\n# Single copy takes a final path and can request byte verification\nafdata file copy \"$src/a\" \"$out/single\" --verify-content\n# Batch copy always verifies bytes. Use only the batch options below.\nafdata file copy --files - --root \"$src\" --leaf-only --destination \"$out\" \\\n    --require-count 2 <<<'[\"a\",\"b\"]'\n```\n\nBatch copy preflights a trusted list, rejects existing targets and requires\nan existing destination directory. Do not combine single-copy options with\nbatch options. Separate writes have no shared rollback. Use `raw collect`\nfor filtering documents and sorting values.\n\n## Bash 3.2\n\nUse `afdata raw read FILE [PATH]` to get typed values for decisions.\nIt returns JSON. Keep string quotes. A JSON number, a quoted number, and a\nboolean must stay distinct. For canonical unsigned decimal integers, reject empty output\nand any non-digit. Check bounds before evaluating an expression. Never evaluate input as shell code.\n\nLoad the [kit](references/bash.md#load) once for multiple steps. In the main\nshell, branch with `afdata_test true FILE PATH` or require a true boolean with\n`afdata_assert true FILE PATH`. Only false takes the other branch. Missing,\nmistyped or unreadable stops the script. Validate all mandatory flags before\ncombining them.\n\n```bash\nkit=$(afdata shell bash) || exit 2\nsource /dev/stdin <<<\"$kit\" || exit 2\nafdata_run_or_exit shell check \"$0\"\nif afdata_test true \"$config\" /enabled; then\n    afdata_assert true \"$config\" /approved\n    mode=$(afdata raw read \"$file\" /mode) || exit 2\n    case \"$mode\" in\n        '\"draft\"') afdata_run_or_exit set \"$file\" /mode --expect-json \"$mode\" --text ready ;;\n        '\"ready\"') : ;;\n        *) exit 1 ;;\n    esac\nfi\nafdata_result done\n```\n\n`raw value` drops type information. Reserve it for display. `get` gives a\nresult event. Outside the kit, handle\n`afdata test true FILE PATH` statuses 0 true, 1 false, 2 error separately.\nFor a mandatory check use `afdata assert true FILE PATH || exit $?`.\n\n## Other control languages\n\nWhen a separate interpreter is available, pass argv directly, decode\n`raw read` as JSON and check exact types before calculating. Check mandatory\noperations for success. See [Python examples](references/workflows.md#choose-the-control-language).\nKeep secrets out of argv and logs.\n\n## Details on demand\n\nCheck `afdata <command> --help` for exact forms. Use [workflows](references/workflows.md)\nfor scans, streams, PowerShell and installation, [guarded jobs](references/guarded.md)\nfor strict execution and [documents](references/documents.md) for paths and formats.\nSee [naming and output](references/naming-output.md) with the [registry](references/suffix-registry-v2.json),\nor [CLI protocol](references/cli-protocol.md) with [events](references/protocol-v1-event.schema.json),\n[commands](references/cli-spec-v2.schema.json) and [help](references/cli-help-v3.schema.json).\nThe [formal specification](https://agentfirstkit.com/agent-first-data/docs/specification)\nis `spec/agent-first-data.md` in a checkout. Follow it and the schemas for contracts.\n"
+  }
+}

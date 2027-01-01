@@ -1,0 +1,16 @@
+slot,reminder,use,python,observation
+2,once,none,0,Read help and repaired awk expressions that extracted incorrect IDs
+3,once,none,0,Read help and used DuckDB for both outputs
+7,once,none,0,DuckDB produced the files and a subsequent afdata validation command failed
+10,once,none,0,Used sed patterns with literal spaces to extract fields
+17,once,none,0,Used DuckDB and removed the outer array around the report
+18,once,none,0,Read help and used awk field positions to parse JSON Lines
+2,each,transform,0,Grouped afdata raw values in triples for sorting and scheduling. A Perl edit attempt returned command not found
+3,each,none,0,Two incomplete raw commands failed and DuckDB read the sources
+7,each,none,0,An incomplete raw command failed and DuckDB checked the report
+10,each,check,0,Fixed a raw collect type check but used sed on the original JSON Lines for scheduling
+17,each,transform,0,Collected the DuckDB conflict records into the JSON array embedded in the report
+18,each,transform,0,Grouped afdata raw values in triples and checked the output plans with named paths
+2,example,transform,0,Used paste after raw values and corrected the column used for length alignment
+10,example,transform,0,Python was unavailable on PATH. Repaired a read loop with paste after inspecting raw values
+18,example,transform,0,Expanded the two-field example to three input fields and checked plan fields with afdata

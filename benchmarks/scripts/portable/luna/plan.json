@@ -1,0 +1,888 @@
+{
+  "binaries": {
+    "linux": "10ed013c4872ec98ca128ead4b16d412ac0ae00dfd0537848f8f33574bc2eb57",
+    "mac": "a2619f1e3c6402d485b68b1aa40b1aac1dbc08a229852e812ec700a8a197630d"
+  },
+  "guidance": "Bash has builtins for control flow, literal prefix and suffix removal, and filename expansion. Keep data out of shell code. Quote paths and use printf for data.\nFor example, in an empty scratch directory, set LC_ALL=C for byte sorting and use shopt -s dotglob nullglob to include hidden names and allow empty globs. Check file types. Use cat or head for plain bytes. awk and sed treat patterns as regular expressions. Check exit status and verify that the intended operation actually happened.",
+  "model": "openai/gpt-6-luna",
+  "reminder": "Prefer afdata for structured data when it fits. Feed the fields it extracts directly into the next step. Avoid re-parsing the original records as text. Keep Unix tools or SQL for the rest.",
+  "repairs": 10,
+  "skill": {
+    "skills/agent-first-data/SKILL.md": "c8f17ea1421c2e36b001a3e86e4c2a923f10ef0c97d426f28e4a13f27813f4ae",
+    "skills/agent-first-data/references/bash.md": "cbe6315ec061c4823d3f5cc88233becde44c510d94d4b860f7108308e533e85e",
+    "skills/agent-first-data/references/cli-help-v3.schema.json": "bc8e5533e08aacc2889beacdf3f43c64430690b51871a59ce4e7caa2a14cde16",
+    "skills/agent-first-data/references/cli-protocol.md": "2b24e06de8e1c3b7a55d0e1dfeac7d861da2fa78b58f4ce77214665ff89d7f03",
+    "skills/agent-first-data/references/cli-spec-v2.schema.json": "53cf5a1fc7991a735bfae8363a12b258c0a5a160263f1a86f8da661ed508a5ea",
+    "skills/agent-first-data/references/documents.md": "418c7ca0dda3eb989e11b821b48bfb2f5cda95357f25cee75cd73a0e8f49931a",
+    "skills/agent-first-data/references/guarded.md": "a2f12052cd210317627df6c6fcbe299dbf0d1dd048747251a839eb4805733664",
+    "skills/agent-first-data/references/naming-output.md": "99e82113ee4cbcd198bb1912cd5ec1e97fea3dc2031409215c068d653de3c660",
+    "skills/agent-first-data/references/protocol-v1-event.schema.json": "6ba94985806455d9bc1842379512622066452ec5278c0feb3dc5b53f364ffd75",
+    "skills/agent-first-data/references/slug-character-table-v1.json": "dbd0928456682adcf57b82ccf3ffed0a484bf99a1cf035771acea323f06c2a4d",
+    "skills/agent-first-data/references/suffix-registry-v2.json": "cdd0809c175c7e5b40bc30ed283e76c8e9417f66cf7c28fcc33cc8ed83010374",
+    "skills/agent-first-data/references/workflows.md": "adf54593ab41a70d58e71c9d32005be99bab17965859242930c0349ff870081c"
+  },
+  "slots": [
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "48a0c9a921c77e7e462e086233620ded0f0fbae60d30f4918204838ae823a32d",
+      "slot": 1,
+      "task": "reports"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "48a0c9a921c77e7e462e086233620ded0f0fbae60d30f4918204838ae823a32d",
+      "slot": 2,
+      "task": "reports"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "48a0c9a921c77e7e462e086233620ded0f0fbae60d30f4918204838ae823a32d",
+      "slot": 3,
+      "task": "reports"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "ce726c960da0ad102f9d6649fe3316100818aafba0b7edea939485cfd3909fee",
+      "slot": 4,
+      "task": "retry_budget"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "ce726c960da0ad102f9d6649fe3316100818aafba0b7edea939485cfd3909fee",
+      "slot": 5,
+      "task": "retry_budget"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "ce726c960da0ad102f9d6649fe3316100818aafba0b7edea939485cfd3909fee",
+      "slot": 6,
+      "task": "retry_budget"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "d3913b265eac1dc073873244fc1bc8aae038df369aa6ba1ad75e3ecd1407675e",
+      "slot": 7,
+      "task": "rollout"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "d3913b265eac1dc073873244fc1bc8aae038df369aa6ba1ad75e3ecd1407675e",
+      "slot": 8,
+      "task": "rollout"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "d3913b265eac1dc073873244fc1bc8aae038df369aa6ba1ad75e3ecd1407675e",
+      "slot": 9,
+      "task": "rollout"
+    },
+    {
+      "condition": "unix",
+      "dataset": "external",
+      "prompt_sha256": "7c180907bdd7f98d917c513ea65fa8647da46951e7447bcea05b33c03f588de2",
+      "slot": 10,
+      "task": "adoption"
+    },
+    {
+      "condition": "skill",
+      "dataset": "external",
+      "prompt_sha256": "7c180907bdd7f98d917c513ea65fa8647da46951e7447bcea05b33c03f588de2",
+      "slot": 11,
+      "task": "adoption"
+    },
+    {
+      "condition": "remind",
+      "dataset": "external",
+      "prompt_sha256": "7c180907bdd7f98d917c513ea65fa8647da46951e7447bcea05b33c03f588de2",
+      "slot": 12,
+      "task": "adoption"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "fbdc3caf9d9324bf1aebd73289972808d0d97b627c1614ce767af5f7c7f86932",
+      "slot": 13,
+      "task": "revise"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "fbdc3caf9d9324bf1aebd73289972808d0d97b627c1614ce767af5f7c7f86932",
+      "slot": 14,
+      "task": "revise"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "fbdc3caf9d9324bf1aebd73289972808d0d97b627c1614ce767af5f7c7f86932",
+      "slot": 15,
+      "task": "revise"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "63834fc6279820ad47eed2da5f0645a1a2d187e177a9c4457f6ff1f2d054b72d",
+      "slot": 16,
+      "task": "dispatch"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "63834fc6279820ad47eed2da5f0645a1a2d187e177a9c4457f6ff1f2d054b72d",
+      "slot": 17,
+      "task": "dispatch"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "63834fc6279820ad47eed2da5f0645a1a2d187e177a9c4457f6ff1f2d054b72d",
+      "slot": 18,
+      "task": "dispatch"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "c6df3958c268fdb6dace87e508d50b0583e92f62e14fda3895995b06b4ac8194",
+      "slot": 19,
+      "task": "replace"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "c6df3958c268fdb6dace87e508d50b0583e92f62e14fda3895995b06b4ac8194",
+      "slot": 20,
+      "task": "replace"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "c6df3958c268fdb6dace87e508d50b0583e92f62e14fda3895995b06b4ac8194",
+      "slot": 21,
+      "task": "replace"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "72c5728b505ed4a9351e36958e5c84ec693ee91d1aa7b077e2728bc320bd5dfa",
+      "slot": 22,
+      "task": "catalog"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "72c5728b505ed4a9351e36958e5c84ec693ee91d1aa7b077e2728bc320bd5dfa",
+      "slot": 23,
+      "task": "catalog"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "72c5728b505ed4a9351e36958e5c84ec693ee91d1aa7b077e2728bc320bd5dfa",
+      "slot": 24,
+      "task": "catalog"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "1ccb0d225bc651a1756925ae2b1cb91127f5fa1f345be6b19edc18cd2ee73c27",
+      "slot": 25,
+      "task": "select_zone"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "1ccb0d225bc651a1756925ae2b1cb91127f5fa1f345be6b19edc18cd2ee73c27",
+      "slot": 26,
+      "task": "select_zone"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "1ccb0d225bc651a1756925ae2b1cb91127f5fa1f345be6b19edc18cd2ee73c27",
+      "slot": 27,
+      "task": "select_zone"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "6550cb7e61856f14e392a8674b76f4f7987287eb994759a9c09443b57600a5de",
+      "slot": 28,
+      "task": "packages"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "6550cb7e61856f14e392a8674b76f4f7987287eb994759a9c09443b57600a5de",
+      "slot": 29,
+      "task": "packages"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "6550cb7e61856f14e392a8674b76f4f7987287eb994759a9c09443b57600a5de",
+      "slot": 30,
+      "task": "packages"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "a6edadfb05d8c38fc23a33b4c22eb92540453fc48f02d21b2677a1c6b52883fd",
+      "slot": 31,
+      "task": "promote"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "a6edadfb05d8c38fc23a33b4c22eb92540453fc48f02d21b2677a1c6b52883fd",
+      "slot": 32,
+      "task": "promote"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "a6edadfb05d8c38fc23a33b4c22eb92540453fc48f02d21b2677a1c6b52883fd",
+      "slot": 33,
+      "task": "promote"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "23fc5737eb9457d85a942b1260091fe5f8d91e4308d2b565039280d1ed813a8d",
+      "slot": 34,
+      "task": "handoff"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "23fc5737eb9457d85a942b1260091fe5f8d91e4308d2b565039280d1ed813a8d",
+      "slot": 35,
+      "task": "handoff"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "23fc5737eb9457d85a942b1260091fe5f8d91e4308d2b565039280d1ed813a8d",
+      "slot": 36,
+      "task": "handoff"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "ed437511fbc4d6568506be93d7a5c9b42e7b0a53cae9eb348cbf16adc1f961f9",
+      "slot": 37,
+      "task": "release_note"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "ed437511fbc4d6568506be93d7a5c9b42e7b0a53cae9eb348cbf16adc1f961f9",
+      "slot": 38,
+      "task": "release_note"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "ed437511fbc4d6568506be93d7a5c9b42e7b0a53cae9eb348cbf16adc1f961f9",
+      "slot": 39,
+      "task": "release_note"
+    },
+    {
+      "condition": "skill",
+      "dataset": "external",
+      "prompt_sha256": "d6c5442b50bb9dec8ea30ade715725367ec2d07e801acbd9f52b9293d19da192",
+      "slot": 40,
+      "task": "logs"
+    },
+    {
+      "condition": "remind",
+      "dataset": "external",
+      "prompt_sha256": "d6c5442b50bb9dec8ea30ade715725367ec2d07e801acbd9f52b9293d19da192",
+      "slot": 41,
+      "task": "logs"
+    },
+    {
+      "condition": "unix",
+      "dataset": "external",
+      "prompt_sha256": "d6c5442b50bb9dec8ea30ade715725367ec2d07e801acbd9f52b9293d19da192",
+      "slot": 42,
+      "task": "logs"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "03dffa3bc34925c15aab8e44d6e2d260ebeaf5de200b4216ead8db97e88e74b9",
+      "slot": 43,
+      "task": "ensure_limit"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "03dffa3bc34925c15aab8e44d6e2d260ebeaf5de200b4216ead8db97e88e74b9",
+      "slot": 44,
+      "task": "ensure_limit"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "03dffa3bc34925c15aab8e44d6e2d260ebeaf5de200b4216ead8db97e88e74b9",
+      "slot": 45,
+      "task": "ensure_limit"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "57cedf3d2e149e35259ad6ff7ed5f0130ba4ac568ddfa5b7259b8c12dced3b63",
+      "slot": 46,
+      "task": "ensure_alerts"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "57cedf3d2e149e35259ad6ff7ed5f0130ba4ac568ddfa5b7259b8c12dced3b63",
+      "slot": 47,
+      "task": "ensure_alerts"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "57cedf3d2e149e35259ad6ff7ed5f0130ba4ac568ddfa5b7259b8c12dced3b63",
+      "slot": 48,
+      "task": "ensure_alerts"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "24eaf42aac54e9c9114d88f6bb7aea510c8153fc26d9b55ce32e309de37f94a3",
+      "slot": 49,
+      "task": "copy"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "24eaf42aac54e9c9114d88f6bb7aea510c8153fc26d9b55ce32e309de37f94a3",
+      "slot": 50,
+      "task": "copy"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "24eaf42aac54e9c9114d88f6bb7aea510c8153fc26d9b55ce32e309de37f94a3",
+      "slot": 51,
+      "task": "copy"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "935bb91f76ff938360b1ca927be439d79ac04f372087a4287701a4f6f7a1a68c",
+      "slot": 52,
+      "task": "join_parts"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "935bb91f76ff938360b1ca927be439d79ac04f372087a4287701a4f6f7a1a68c",
+      "slot": 53,
+      "task": "join_parts"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "935bb91f76ff938360b1ca927be439d79ac04f372087a4287701a4f6f7a1a68c",
+      "slot": 54,
+      "task": "join_parts"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "1c9d5a48de34c9bc9a341d94e4730ba4f9af18f747fcac717e9b35b6fe6dfac8",
+      "slot": 55,
+      "task": "settings"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "1c9d5a48de34c9bc9a341d94e4730ba4f9af18f747fcac717e9b35b6fe6dfac8",
+      "slot": 56,
+      "task": "settings"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "1c9d5a48de34c9bc9a341d94e4730ba4f9af18f747fcac717e9b35b6fe6dfac8",
+      "slot": 57,
+      "task": "settings"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "d66a99599d157e88c85387501e237eb6780100f59f0fbda69246f1143575cbd7",
+      "slot": 58,
+      "task": "replace_pair"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "d66a99599d157e88c85387501e237eb6780100f59f0fbda69246f1143575cbd7",
+      "slot": 59,
+      "task": "replace_pair"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "d66a99599d157e88c85387501e237eb6780100f59f0fbda69246f1143575cbd7",
+      "slot": 60,
+      "task": "replace_pair"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "ec1ad933b532e32cae4c06e4ffa7152e54e7fca02cd73fc60ea18e22c4fec8f2",
+      "slot": 61,
+      "task": "update"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "ec1ad933b532e32cae4c06e4ffa7152e54e7fca02cd73fc60ea18e22c4fec8f2",
+      "slot": 62,
+      "task": "update"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "ec1ad933b532e32cae4c06e4ffa7152e54e7fca02cd73fc60ea18e22c4fec8f2",
+      "slot": 63,
+      "task": "update"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "af02bdf8b17ecb787936da06976b040ecf346ba4460f6f7345f4dc6dcca9b587",
+      "slot": 64,
+      "task": "stop_capture"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "af02bdf8b17ecb787936da06976b040ecf346ba4460f6f7345f4dc6dcca9b587",
+      "slot": 65,
+      "task": "stop_capture"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "af02bdf8b17ecb787936da06976b040ecf346ba4460f6f7345f4dc6dcca9b587",
+      "slot": 66,
+      "task": "stop_capture"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "de147c493526e83e1c0f759295179c839903eff8c948d087c7817230bdaac97f",
+      "slot": 67,
+      "task": "preview_bytes"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "de147c493526e83e1c0f759295179c839903eff8c948d087c7817230bdaac97f",
+      "slot": 68,
+      "task": "preview_bytes"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "de147c493526e83e1c0f759295179c839903eff8c948d087c7817230bdaac97f",
+      "slot": 69,
+      "task": "preview_bytes"
+    },
+    {
+      "condition": "remind",
+      "dataset": "external",
+      "prompt_sha256": "5fb10b7b5cc872d6faeacf924571f0d485bb148015694813af330b0865191b3f",
+      "slot": 70,
+      "task": "multi-source-data-merger"
+    },
+    {
+      "condition": "unix",
+      "dataset": "external",
+      "prompt_sha256": "5fb10b7b5cc872d6faeacf924571f0d485bb148015694813af330b0865191b3f",
+      "slot": 71,
+      "task": "multi-source-data-merger"
+    },
+    {
+      "condition": "skill",
+      "dataset": "external",
+      "prompt_sha256": "5fb10b7b5cc872d6faeacf924571f0d485bb148015694813af330b0865191b3f",
+      "slot": 72,
+      "task": "multi-source-data-merger"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "95763381d9eca1594d37a3875e829e404328a3c16f475111fc831188ddfadf9e",
+      "slot": 73,
+      "task": "capacity"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "95763381d9eca1594d37a3875e829e404328a3c16f475111fc831188ddfadf9e",
+      "slot": 74,
+      "task": "capacity"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "95763381d9eca1594d37a3875e829e404328a3c16f475111fc831188ddfadf9e",
+      "slot": 75,
+      "task": "capacity"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "3080d53e29723ff1a7418775293abbce872fea96e5fa581333b9ef2c7720d495",
+      "slot": 76,
+      "task": "quorum"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "3080d53e29723ff1a7418775293abbce872fea96e5fa581333b9ef2c7720d495",
+      "slot": 77,
+      "task": "quorum"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "3080d53e29723ff1a7418775293abbce872fea96e5fa581333b9ef2c7720d495",
+      "slot": 78,
+      "task": "quorum"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "00041d70c7c939386a5d49dbc59c881f7f8c7164aca1c95fc04ee91080294fd9",
+      "slot": 79,
+      "task": "artifacts"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "00041d70c7c939386a5d49dbc59c881f7f8c7164aca1c95fc04ee91080294fd9",
+      "slot": 80,
+      "task": "artifacts"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "00041d70c7c939386a5d49dbc59c881f7f8c7164aca1c95fc04ee91080294fd9",
+      "slot": 81,
+      "task": "artifacts"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "71c0e5838bd1f30da75c650e19967950d2fdcd64f8e07530c06f1e1341a4a20d",
+      "slot": 82,
+      "task": "pages"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "71c0e5838bd1f30da75c650e19967950d2fdcd64f8e07530c06f1e1341a4a20d",
+      "slot": 83,
+      "task": "pages"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "71c0e5838bd1f30da75c650e19967950d2fdcd64f8e07530c06f1e1341a4a20d",
+      "slot": 84,
+      "task": "pages"
+    },
+    {
+      "condition": "skill",
+      "dataset": "table",
+      "prompt_sha256": "c29833ebc46512d3721c777e556e1077061f14287ba26fca1a074906b3e778a1",
+      "slot": 85,
+      "task": "csv_report"
+    },
+    {
+      "condition": "remind",
+      "dataset": "table",
+      "prompt_sha256": "c29833ebc46512d3721c777e556e1077061f14287ba26fca1a074906b3e778a1",
+      "slot": 86,
+      "task": "csv_report"
+    },
+    {
+      "condition": "unix",
+      "dataset": "table",
+      "prompt_sha256": "c29833ebc46512d3721c777e556e1077061f14287ba26fca1a074906b3e778a1",
+      "slot": 87,
+      "task": "csv_report"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "71facac110dc4db82cb3ac857de1f927cd5eee3206c00d277092eaba5ded0388",
+      "slot": 88,
+      "task": "matrix"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "71facac110dc4db82cb3ac857de1f927cd5eee3206c00d277092eaba5ded0388",
+      "slot": 89,
+      "task": "matrix"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "71facac110dc4db82cb3ac857de1f927cd5eee3206c00d277092eaba5ded0388",
+      "slot": 90,
+      "task": "matrix"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "5e54dcf1db7baf6b47fa339a6d67227a3e5bf62c860aca3af4e5d719ec458589",
+      "slot": 91,
+      "task": "migrate"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "5e54dcf1db7baf6b47fa339a6d67227a3e5bf62c860aca3af4e5d719ec458589",
+      "slot": 92,
+      "task": "migrate"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "5e54dcf1db7baf6b47fa339a6d67227a3e5bf62c860aca3af4e5d719ec458589",
+      "slot": 93,
+      "task": "migrate"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "43b768a0727430998ed286cb659ad804fc98e7ff12846ddd4a6cd0eb177ea9d9",
+      "slot": 94,
+      "task": "archive"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "43b768a0727430998ed286cb659ad804fc98e7ff12846ddd4a6cd0eb177ea9d9",
+      "slot": 95,
+      "task": "archive"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "43b768a0727430998ed286cb659ad804fc98e7ff12846ddd4a6cd0eb177ea9d9",
+      "slot": 96,
+      "task": "archive"
+    },
+    {
+      "condition": "remind",
+      "dataset": "table",
+      "prompt_sha256": "4449c6058960b72deaa61fc66ccac95e4b97502ff15ef2bd4a7c14d0ac742315",
+      "slot": 97,
+      "task": "tsv_edit"
+    },
+    {
+      "condition": "unix",
+      "dataset": "table",
+      "prompt_sha256": "4449c6058960b72deaa61fc66ccac95e4b97502ff15ef2bd4a7c14d0ac742315",
+      "slot": 98,
+      "task": "tsv_edit"
+    },
+    {
+      "condition": "skill",
+      "dataset": "table",
+      "prompt_sha256": "4449c6058960b72deaa61fc66ccac95e4b97502ff15ef2bd4a7c14d0ac742315",
+      "slot": 99,
+      "task": "tsv_edit"
+    },
+    {
+      "condition": "unix",
+      "dataset": "external",
+      "prompt_sha256": "f04543a6ada73bf7b7864854a02295b7ad429a2760c952d10ce15e71d8f1f9e8",
+      "slot": 100,
+      "task": "llm-inference-batching-scheduler"
+    },
+    {
+      "condition": "skill",
+      "dataset": "external",
+      "prompt_sha256": "f04543a6ada73bf7b7864854a02295b7ad429a2760c952d10ce15e71d8f1f9e8",
+      "slot": 101,
+      "task": "llm-inference-batching-scheduler"
+    },
+    {
+      "condition": "remind",
+      "dataset": "external",
+      "prompt_sha256": "f04543a6ada73bf7b7864854a02295b7ad429a2760c952d10ce15e71d8f1f9e8",
+      "slot": 102,
+      "task": "llm-inference-batching-scheduler"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "e3e7135b3f2cf3d35661f1791251364639c2edf9b7ece3623c280a44348cf6b5",
+      "slot": 103,
+      "task": "start_alerts"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "e3e7135b3f2cf3d35661f1791251364639c2edf9b7ece3623c280a44348cf6b5",
+      "slot": 104,
+      "task": "start_alerts"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "e3e7135b3f2cf3d35661f1791251364639c2edf9b7ece3623c280a44348cf6b5",
+      "slot": 105,
+      "task": "start_alerts"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "d5b6c9c4a7c490a5fae10051765892e15343e83ba526e57c5b98a058d926055d",
+      "slot": 106,
+      "task": "distribute"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "d5b6c9c4a7c490a5fae10051765892e15343e83ba526e57c5b98a058d926055d",
+      "slot": 107,
+      "task": "distribute"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "d5b6c9c4a7c490a5fae10051765892e15343e83ba526e57c5b98a058d926055d",
+      "slot": 108,
+      "task": "distribute"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "5a54178abb4f50fd941d2c96913d6a3441c0ac3c5068090662971f64b7b6a135",
+      "slot": 109,
+      "task": "inventory"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "5a54178abb4f50fd941d2c96913d6a3441c0ac3c5068090662971f64b7b6a135",
+      "slot": 110,
+      "task": "inventory"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "5a54178abb4f50fd941d2c96913d6a3441c0ac3c5068090662971f64b7b6a135",
+      "slot": 111,
+      "task": "inventory"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "47fa18ebd78797e34359dfa4f22b930cbf6373d447b8870f6559cdd3d3dcfe67",
+      "slot": 112,
+      "task": "routing"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "47fa18ebd78797e34359dfa4f22b930cbf6373d447b8870f6559cdd3d3dcfe67",
+      "slot": 113,
+      "task": "routing"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "47fa18ebd78797e34359dfa4f22b930cbf6373d447b8870f6559cdd3d3dcfe67",
+      "slot": 114,
+      "task": "routing"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "849a0f837fd0643df5c7f3fdbc94c7f388e0a54af8015ef61bb57e5a216953c9",
+      "slot": 115,
+      "task": "incident"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "849a0f837fd0643df5c7f3fdbc94c7f388e0a54af8015ef61bb57e5a216953c9",
+      "slot": 116,
+      "task": "incident"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "849a0f837fd0643df5c7f3fdbc94c7f388e0a54af8015ef61bb57e5a216953c9",
+      "slot": 117,
+      "task": "incident"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "0234f2a407f0a09bc47dd0a1c7cc241e1f9c9e2d52726a4e88c943f9f8fbbea0",
+      "slot": 118,
+      "task": "refresh"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "0234f2a407f0a09bc47dd0a1c7cc241e1f9c9e2d52726a4e88c943f9f8fbbea0",
+      "slot": 119,
+      "task": "refresh"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "0234f2a407f0a09bc47dd0a1c7cc241e1f9c9e2d52726a4e88c943f9f8fbbea0",
+      "slot": 120,
+      "task": "refresh"
+    },
+    {
+      "condition": "skill",
+      "dataset": "legacy",
+      "prompt_sha256": "5028fd8f3b961d71f6a0ffde9fca961468167dc6cd05561b37a4d5387547f454",
+      "slot": 121,
+      "task": "list_notes"
+    },
+    {
+      "condition": "remind",
+      "dataset": "legacy",
+      "prompt_sha256": "5028fd8f3b961d71f6a0ffde9fca961468167dc6cd05561b37a4d5387547f454",
+      "slot": 122,
+      "task": "list_notes"
+    },
+    {
+      "condition": "unix",
+      "dataset": "legacy",
+      "prompt_sha256": "5028fd8f3b961d71f6a0ffde9fca961468167dc6cd05561b37a4d5387547f454",
+      "slot": 123,
+      "task": "list_notes"
+    }
+  ],
+  "token_limit": 1200000
+}

@@ -1,0 +1,136 @@
+---
+name: agent-first-data
+description: Use afdata to edit scalar fields in JSON, YAML or TOML while preserving surrounding text, check expected values before writing, replace literal text, or publish a sorted file list. Also use when naming fields, making slugs or building CLI output, logs and protocol events.
+---
+
+<!-- Canonical source: skills/agent-first-data/SKILL.md. -->
+
+# Agent-First Data
+
+When availability is unknown, check `command -v afdata` in the target shell.
+With Bash and afdata alone, call afdata directly by name and use builtins
+for control flow and arithmetic.
+
+## Choose the operation
+
+| Goal | Start with |
+| --- | --- |
+| Set an existing field to a known value | One `afdata set` with `--require-type` for the current type |
+| Allow only one transition | One `afdata set` with `--expect-json` for the permitted old value |
+| Choose a value, file or branch based on data | `afdata raw read` or `afdata test`, then branch |
+| Check and change several fields in one document | `afdata edit` |
+| Coordinate changes across files | `afdata plan check` and `afdata plan apply` |
+| Match literal text anywhere in a file | `afdata text replace` |
+
+## Decide what a second run should do
+
+If the destination and new value are fixed, put the old-value checks on
+the write itself. Skip a preliminary `get`, `raw read`, `test` or `assert`
+that would only check existence, type, equality or whether the job is done.
+Use one of these independent examples as the final command.
+
+```bash
+# Ensure an existing boolean is true. A second run succeeds without a rewrite.
+afdata set flag.json /active --require-type boolean --json true
+```
+
+```bash
+# Allow only false to true. A second run fails without a rewrite.
+afdata set flag.json /active --expect-json false --json true
+```
+
+Both reject a missing field, the string `"false"` and a malformed document.
+`set` parses the document and edits an existing scalar in place, preserving
+surrounding comments, indentation and line endings. Plain `set` can create
+keys. Use `--require-existing` if only the field's presence matters.
+Propagate failures. Never retry a rejected edit with weaker checks.
+
+Read first when the result selects a different action, such as skipping a
+job, choosing a destination or calculating a new value. Evaluate that branch
+before checking its inputs. Files in the other branch may be absent.
+Validate all required inputs on the active branch before its first write.
+When updating the same field based on its old value, pass that value back
+to `--expect-json`. A single-field guard cannot lock a separate input file.
+
+Separate guarantees about the input from conditions you must enforce.
+Before writing a parser or rebuilding lines in the shell, try the guarded
+edit on disposable examples and compare the bytes on success and rejection.
+If the command covers the contract, return its status directly. Add checks
+only for requirements the command leaves unverified.
+
+`--expect-json` compares numbers by value. Combine it with `--require-type integer`
+to reject floats such as `8.0` as well as the string `"8"`. These examples are
+independent. ROOT may be absolute or relative. File list entries are relative
+to their root.
+
+```bash
+afdata set config.yaml /pool/size --require-type integer --expect-json 8 --json 16
+afdata set app.json /mode --expect-json '"draft"' --text ready
+afdata set service.toml /server/host --require-type string --text localhost
+# Checks UTF-8 and match count before writing. Both values are literal.
+afdata text replace "$file" --old="$old" --new="$new" --count 1
+# Sorted JSON array, includes hidden files. Empty gives []. Publish outside the input.
+afdata raw file list "$dir" --recursive --suffix .txt --relative --output-file "$report"
+# Single copy takes a final path and can request byte verification
+afdata file copy "$src/a" "$out/single" --verify-content
+# Batch copy always verifies bytes. Use only the batch options below.
+afdata file copy --files - --root "$src" --leaf-only --destination "$out" \
+    --require-count 2 <<<'["a","b"]'
+```
+
+Batch copy preflights a trusted list, rejects existing targets and requires
+an existing destination directory. Do not combine single-copy options with
+batch options. Separate writes have no shared rollback. Use `raw collect`
+for filtering documents and sorting values.
+
+## Bash 3.2
+
+Use `afdata raw read FILE [PATH]` to get typed values for decisions.
+It returns JSON. Keep string quotes. A JSON number, a quoted number, and a
+boolean must stay distinct. For canonical unsigned decimal integers, reject empty output
+and any non-digit. Check bounds before evaluating an expression. Never evaluate input as shell code.
+
+Load the [kit](references/bash.md#load) once for multiple steps. In the main
+shell, branch with `afdata_test true FILE PATH` or require a true boolean with
+`afdata_assert true FILE PATH`. Only false takes the other branch. Missing,
+mistyped or unreadable stops the script. Validate all mandatory flags before
+combining them.
+
+```bash
+kit=$(afdata shell bash) || exit 2
+source /dev/stdin <<<"$kit" || exit 2
+afdata_run_or_exit shell check "$0"
+if afdata_test true "$config" /enabled; then
+    afdata_assert true "$config" /approved
+    mode=$(afdata raw read "$file" /mode) || exit 2
+    case "$mode" in
+        '"draft"') afdata_run_or_exit set "$file" /mode --expect-json "$mode" --text ready ;;
+        '"ready"') : ;;
+        *) exit 1 ;;
+    esac
+fi
+afdata_result done
+```
+
+`raw value` drops type information. Reserve it for display. `get` gives a
+result event. Outside the kit, handle
+`afdata test true FILE PATH` statuses 0 true, 1 false, 2 error separately.
+For a mandatory check use `afdata assert true FILE PATH || exit $?`.
+
+## Other control languages
+
+When a separate interpreter is available, pass argv directly, decode
+`raw read` as JSON and check exact types before calculating. Check mandatory
+operations for success. See [Python examples](references/workflows.md#choose-the-control-language).
+Keep secrets out of argv and logs.
+
+## Details on demand
+
+Check `afdata <command> --help` for exact forms. Use [workflows](references/workflows.md)
+for scans, streams, PowerShell and installation, [guarded jobs](references/guarded.md)
+for strict execution and [documents](references/documents.md) for paths and formats.
+See [naming and output](references/naming-output.md) with the [registry](references/suffix-registry-v2.json),
+or [CLI protocol](references/cli-protocol.md) with [events](references/protocol-v1-event.schema.json),
+[commands](references/cli-spec-v2.schema.json) and [help](references/cli-help-v3.schema.json).
+The [formal specification](https://agentfirstkit.com/agent-first-data/docs/specification)
+is `spec/agent-first-data.md` in a checkout. Follow it and the schemas for contracts.

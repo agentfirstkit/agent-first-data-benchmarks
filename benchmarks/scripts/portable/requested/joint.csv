@@ -1,0 +1,13 @@
+model,task,arm,repetition,outcome,script_pass,joint_pass,joint_adoption,read_skill,inventory_position,lines,tool_starts,agent_seconds,total_tokens
+deepseek/deepseek-v4.1-flash-1214,list_notes,portable_requested,1,submitted,1,1,1,0,34,26,15,78.277,317573
+deepseek/deepseek-v4.1-flash-1214,preview_bytes,portable_requested,1,submitted,1,1,,0,34,31,14,83.315,267703
+deepseek/deepseek-v4.1-flash-1214,replace_pair,portable_requested,1,submitted,1,1,0,0,34,73,6,97.515,103412
+deepseek/deepseek-v4.1-flash-1214,retry_budget,portable_requested,1,submitted,1,1,1,0,34,37,14,94.848,390256
+google/gemma-4-31b-it,list_notes,portable_requested,1,submitted,0,0,0,0,34,68,16,55.138,173210
+google/gemma-4-31b-it,preview_bytes,portable_requested,1,submitted,1,1,,0,34,33,9,22.177,94121
+google/gemma-4-31b-it,replace_pair,portable_requested,1,submitted,0,0,0,0,34,84,13,58.085,69028
+google/gemma-4-31b-it,retry_budget,portable_requested,1,submitted,1,1,1,0,34,32,6,19.551,33319
+openai/gpt-6-luna,list_notes,portable_requested,1,submitted,1,1,1,0,34,48,27,72.225,289723
+openai/gpt-6-luna,preview_bytes,portable_requested,1,submitted,1,1,,0,34,38,8,31.531,48425
+openai/gpt-6-luna,replace_pair,portable_requested,1,submitted,1,1,1,0,34,60,10,50.769,92435
+openai/gpt-6-luna,retry_budget,portable_requested,1,submitted,1,1,1,0,34,66,22,62.435,186539

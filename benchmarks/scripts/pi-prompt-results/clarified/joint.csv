@@ -1,0 +1,3 @@
+model,task,arm,repetition,outcome,script_pass,joint_pass,joint_adoption,read_skill,inventory_position,lines,tool_starts,agent_seconds,total_tokens
+openai/gpt-6-luna,stop_capture,skill_example,1,submitted,1,1,1,1,,30,12,52.31,88128
+openai/gpt-6-luna,stop_capture,skill_prompt,1,submitted,1,1,1,1,,38,9,45.47,91846

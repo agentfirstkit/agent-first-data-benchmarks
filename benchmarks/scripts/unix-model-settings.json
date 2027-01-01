@@ -1,0 +1,185 @@
+{
+  "routes": {
+    "luna": {
+      "model": "openai/gpt-6-luna",
+      "reasoning": {
+        "enabled": false
+      }
+    },
+    "helium": {
+      "model": "google/gemini-helium",
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "flash": {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "modelrun"
+        ],
+        "quantizations": [
+          "fp4"
+        ],
+        "allow_fallbacks": false
+      }
+    },
+    "gemma": {
+      "model": "google/gemma-3-12b-it",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "nextbit"
+        ],
+        "quantizations": [
+          "int4"
+        ],
+        "allow_fallbacks": false
+      }
+    },
+    "q4": {
+      "model": "qwen/qwen3.5-9b",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "darkbloom"
+        ],
+        "quantizations": [
+          "fp4"
+        ],
+        "allow_fallbacks": false
+      }
+    },
+    "q8": {
+      "model": "qwen/qwen3.5-9b",
+      "reasoning": {
+        "enabled": false
+      },
+      "provider": {
+        "only": [
+          "siliconflow"
+        ],
+        "quantizations": [
+          "fp8"
+        ],
+        "allow_fallbacks": false
+      }
+    }
+  },
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "seed": 357901,
+  "max_tokens": 12000,
+  "files": {
+    "profiles.py": "d60865eb4c5d0990c8dd46126b04d4e2d0deaae8ee828a10b815103b3ca54c13",
+    "tasks.py": "8d00cca42a1131b29d002548b48be5504c3ce0f79f1264dcf47cb0e1209f839f",
+    "everyday.py": "d7f15780b93390095c8d2559a7fc0ad9911d8eaff52545dd8a3b3730bc8fac26",
+    "composition.py": "d82e3c09428e2dee59e6a23fa1df7eb3c54b3619ba95a1e0697b94666f78c0c8",
+    "blind.py": "f4dab49a231c6034a0fb82b37cf8d0295d7b24bcc5cb02cbc2ec6fc8bc88a40b",
+    "pipelines.py": "249497d8df8cb2f6b763373b9a0001fec2816aece18e1e81792442659a3b8127",
+    "paired.py": "bb378802f36d7c946b5fdcf8119eb049558d4a3a6937e96a6854304cd6041192",
+    "run.py": "c756d359586a98210367575d71b47796babf951d18a14243a77950f404237052",
+    "fixtures.py": "4376bf739ecc6706eba128a3a675e737ca9d0b46b4ace8f767f01335fc682ff6",
+    "delivery.py": "3f6878d6fc9e109d24991ec05ea840f76a3eb36b0e04bfa26899c23256bb37c5",
+    "joint.py": "d4213a5777b2a3d28249d98c25bafabffb99184978128c4d85c5ae61cdba3256",
+    "sample_openrouter.py": "4e504babde97a59dcf6582b73be6f77101b63e2a01509eaca3c318237bc03de1",
+    "guest.py": "b37bb316a312bbc9dbe5f1a5621af4c8a40f2357c9bc6afa3f42fab6588c5254",
+    "tart_vm.py": "3216396714237e668bc3f52fc1c3594706a147cf66b156e98e25286cd0b352ab",
+    "campaign.py": "0ba88ecbb8711228a4949c12bcf9bd05a59d027a3a259949a2e77d5e0a369f52",
+    "paired_evidence.py": "11a50d41abf512b515bba3d328e52239bae2c345572825c79be7702b6ccaad6c",
+    "audit-cli.sh": "1ba77b01b94eb903660568ffd55b9971f5f8b00b33d49dd8fc909ea61f76b995",
+    "deny-tool.sh": "b3562006567489a2a80b33750c84b922c6e268d28a45c1947773c53dfbfc178b",
+    "preflight.py": "64c18283dd8c7ba9fd9707e51d42f86fc82a402fd2ddcff3148b4d0da5419a88",
+    "assess.py": "237b7a06776efb56f8f41deed1d74d80873d9361cbd79ee154ad05ea8a581ea3"
+  },
+  "date": "2026-12-28",
+  "arms": [
+    "unix",
+    "unix_optional",
+    "afdata_only"
+  ],
+  "repetitions": 1,
+  "max_attempts": 10,
+  "feedback": "public",
+  "guidance": "current",
+  "guest": {
+    "linux": {
+      "os": "6.18.5",
+      "bash": "5.2.37(1)-release",
+      "python": "3.13.5",
+      "binary_sha256": "0ae31631e8f0f0d5041967cd531d71b5ea3c784e1e77ed19b03448c9d1e83209"
+    },
+    "darwin": {
+      "os": "26.6.2",
+      "bash": "3.2.57(1)-release",
+      "python": "3.9.6",
+      "binary_sha256": "8f8459688ca86cb1ae35f9917111cc90d628a4f56f6518526d2cebcfa666769a"
+    }
+  },
+  "task_groups": {
+    "复制清单或选定文件": [
+      "copy",
+      "artifacts"
+    ],
+    "路径清单": [
+      "inventory",
+      "catalog"
+    ],
+    "固定文本替换": [
+      "replace",
+      "revise"
+    ],
+    "单文档更新": [
+      "settings",
+      "matrix",
+      "promote",
+      "release_note"
+    ],
+    "跨文件更新": [
+      "migrate",
+      "update",
+      "rollout"
+    ],
+    "条件复制": [
+      "distribute",
+      "handoff"
+    ],
+    "按状态决策": [
+      "incident",
+      "quorum",
+      "capacity"
+    ],
+    "扫描并汇总": [
+      "archive",
+      "packages",
+      "reports",
+      "refresh",
+      "routing"
+    ],
+    "事件流处理": [
+      "pages",
+      "dispatch"
+    ]
+  },
+  "file_changes_after_sampling_started": [
+    {
+      "file": "run.py",
+      "sha256": "38d37df46d4f390c6878e827486aeb29d229aa83762aeca00df5b1a8da1b002d",
+      "reason": "Treat output permission failures as an unreadable path during the post-execution snapshot. Input permission errors still abort the grader."
+    }
+  ],
+  "additional_files": {
+    "../../skills/agent-first-data/SKILL.md": "1d76e41097f303a375a78530737624fdd688e6f0eebe468ae5e120ed9ca9affd",
+    "linux.sh": "eaaf2b537f1813afeb3370d91fcc1b7eaf11917301a8a0e043d24ea528bb3253",
+    "linux_guest.sh": "7324c56e2db26e8704d6ed84b64a310ea712999d8632513d025da5f1998765d3",
+    "combine_checks.py": "fd4378e63f36d621cab1e59fa48fc414de541afd2e11a27fd24bd9fd9874217c",
+    "joint_report.py": "c228af14a34b9d75b68378b3fa95590f593f5db91bacf2707bb8d9a71af13777",
+    "review_source.py": "764698f0979d15b522456c5d9e84b6ee34fd11487d6bdbec93615da5c0ebc752"
+  }
+}

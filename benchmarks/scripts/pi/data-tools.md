@@ -1,0 +1,3 @@
+afdata is installed on PATH. For JSON, YAML or TOML, try its document commands on a scratch example before writing a parser. Check the relevant command's --help. Use afdata when it covers the requirements.
+For an existing scalar, put the condition on afdata set FILE /pointer. Use --require-type for an existing type or --expect-json for a specific old value. Decide whether a repeat should succeed. Use --json for typed values and --text for strings. Propagate failed checks without weakening them.
+When data decides what to do, use afdata raw read first. It returns JSON. Check only the files required by the chosen branch. Keep ordinary byte operations in familiar Unix tools.

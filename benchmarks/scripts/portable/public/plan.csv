@@ -1,0 +1,13 @@
+task,model,arm
+adoption,openai/gpt-6-luna,portable_unix
+adoption,openai/gpt-6-luna,portable_afdata
+adoption,deepseek/deepseek-v4.1-flash-1214,portable_afdata
+adoption,deepseek/deepseek-v4.1-flash-1214,portable_unix
+adoption,google/gemma-4-31b-it,portable_unix
+adoption,google/gemma-4-31b-it,portable_afdata
+logs,openai/gpt-6-luna,portable_afdata
+logs,openai/gpt-6-luna,portable_unix
+logs,deepseek/deepseek-v4.1-flash-1214,portable_unix
+logs,deepseek/deepseek-v4.1-flash-1214,portable_afdata
+logs,google/gemma-4-31b-it,portable_afdata
+logs,google/gemma-4-31b-it,portable_unix

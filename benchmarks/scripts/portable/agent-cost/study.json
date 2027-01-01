@@ -1,0 +1,75 @@
+{
+  "tasks": [
+    "reports",
+    "replace",
+    "csv_report",
+    "adoption",
+    "retry_budget",
+    "dispatch",
+    "rollout",
+    "packages",
+    "stop_capture",
+    "tsv_edit",
+    "revise",
+    "catalog",
+    "select_zone",
+    "promote",
+    "handoff",
+    "release_note",
+    "logs",
+    "ensure_limit",
+    "ensure_alerts",
+    "copy",
+    "join_parts",
+    "settings",
+    "replace_pair",
+    "update",
+    "preview_bytes",
+    "multi-source-data-merger",
+    "capacity",
+    "quorum",
+    "artifacts",
+    "pages",
+    "matrix",
+    "migrate",
+    "archive",
+    "llm-inference-batching-scheduler",
+    "start_alerts",
+    "distribute",
+    "inventory",
+    "routing",
+    "incident",
+    "refresh",
+    "list_notes"
+  ],
+  "cohorts": {
+    "main": {
+      "models": {
+        "openai/gpt-6-luna": "GPT-6 Luna",
+        "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
+        "google/gemini-3.5-flash-lite": "Gemini 3.5 Flash Lite",
+        "deepseek/deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214",
+        "qwen/qwen4-35b-a3b": "Qwen4 35B A3B",
+        "google/gemma-4-31b-it": "Gemma 4 31B"
+      },
+      "conditions": [
+        "unix",
+        "skill",
+        "remind"
+      ],
+      "slot_budget_usd": "0.02"
+    },
+    "supplement": {
+      "models": {
+        "google/gemini-helium": "Gemini Helium",
+        "anthropic/claude-sonnet-5.6": "Claude Sonnet 5.6",
+        "openai/gpt-6.2-sol": "GPT-6.2 Sol"
+      },
+      "conditions": [
+        "unix",
+        "skill"
+      ],
+      "slot_budget_usd": "0.20"
+    }
+  }
+}

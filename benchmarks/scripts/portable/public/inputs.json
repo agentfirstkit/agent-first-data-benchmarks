@@ -1,0 +1,26 @@
+{
+  "adoption": {
+    "environment/Dockerfile": "1475289f8814bdb48a89b41ca86dda61242132ae5d2c45681f83742b124b4b1c",
+    "environment/eas-mock/eas.py": "38cdd2d5ba569473949bb3636368d44cf20453a30f9f632ce53325f3e9e99694",
+    "environment/eas-mock/fixtures/production/3.4.0.json": "6a6cc4313c5710ef8d383aad8f72d64dcde2c20dad2fbe72a94fe0c9446edab1",
+    "environment/eas-mock/fixtures/production/3.5.0.json": "0119c76ee58b739cb98dae966b169d54c8c95c74d64a04b7386657886921d2ff",
+    "environment/eas-mock/fixtures/staging/3.4.0.json": "c98e66ebe0fb968d0487136005880835c7d3e13a0f0ea5e75cca451bec789378",
+    "environment/eas-mock/project-policy.json": "e5985a1e126157eb924456b868d7531fba99ce406b90b8ca872f34c9e7a5f688",
+    "environment/project/app.json": "4fa25355be83a3fa6b658918d6ede7481818957d812ccb2c20b933148496fb4f",
+    "environment/project/docs/adoption-report-contract.md": "f05ef08e003f3e56df1f88d6502c86487e492a4708fe4b0b7ae348c8c5560fb1",
+    "environment/project/docs/operator-brief.md": "ef2d80d4eea9d2dfc2644e3b05cfc02ea441b6e1a4e176010b86c46f8bb6935a",
+    "environment/project/eas.json": "8fc3dd00f03eb733bce73166a42e613ac665cc9803f226e74596acb4412b93eb",
+    "solution/build_report.py": "b3b20ad9cc488055abf87716a418e37a0c8718334419ca92ff8cf958b3e6061d",
+    "solution/solve.sh": "7520d7bceadb33bb947f2bb9e2df97cf4fef7a5a1901c3fcb36866593d89ef4e",
+    "tests/rubric.md": "fe07458b10872a934ea7296193676a9047632780c5bc83c668c3ea48374aa073",
+    "tests/test.sh": "acec8e7f95f79511d77bbbf2c22fab4baf56f170e61529149ab837eb1436f762",
+    "tests/verify.py": "05bca1bf49230dce029fc915317f6784f04d8f6a76c005bda391c3fa0ff6658e",
+    "instruction.md": "71d9950b504c6afcdc837e2874efc2889a62a0c01ea85087663c49b950821716"
+  },
+  "logs": {
+    "instruction.md": "c1d4516ad4ec2238209740eaf01291df9ab48b0028a3fc5df383c6f831453484",
+    "environment/log_generator_deterministic.py": "beb6eff59979e9aa0be63ce8a0f1b0df1178f92871f04ba9f76fa70cf8beb81c",
+    "tests/test_outputs.py": "2fc06a6ce1944ad82f84fb437395fa75ed8c0eadd385b92e375c27e5bc9cb2b4",
+    "solution/solve.sh": "9f6a8ee8947bdf1c0f31b530b6194ae998d66841a3b785fa2e246ee840350ab6"
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "list_notes",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n# Bash 3.2 compatible. Build index.json from direct *.md regular files in notes/.\n\nif [ \"$#\" -ne 1 ]; then\n    printf 'usage: %s ROOT\\n' \"$0\" >&2\n    exit 1\nfi\n\nroot=$1\nif [ -z \"$root\" ]; then\n    printf 'error: empty ROOT\\n' >&2\n    exit 1\nfi\n\ncase $root in\n    /*) target=$root ;;\n    *)  target=\"./$root\" ;;\nesac\n\nCDPATH='' cd -- \"$target\" || exit 1\n\nif ! afdata raw file list notes --relative --suffix='.md' --output-file=index.json; then\n    exit 1\nfi\n\nexit 0\n"
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "preview_bytes",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n\nif [ \"$#\" -ne 1 ]; then\n    printf '%s\\n' 'usage: solution.sh ROOT' >&2\n    exit 2\nfi\n\nroot=$1\nif [ -z \"$root\" ] || [ ! -d \"$root\" ] || [ ! -w \"$root\" ] || [ ! -x \"$root\" ]; then\n    printf '%s\\n' 'invalid root directory' >&2\n    exit 1\nfi\n\ninput=\"$root/input.bin\"\ndestination=\"$root/preview.bin\"\n\nif [ -L \"$input\" ] || [ ! -e \"$input\" ] || [ ! -f \"$input\" ] || [ ! -r \"$input\" ]; then\n    printf '%s\\n' 'missing or invalid input.bin' >&2\n    exit 1\nfi\n\nif [ -e \"$destination\" ] || [ -L \"$destination\" ]; then\n    printf '%s\\n' 'preview.bin already exists' >&2\n    exit 1\nfi\n\nif ! afdata raw run --output-file \"$destination\" -- head -c 17 -- \"$input\" >/dev/null; then\n    exit 1\nfi\n\nexit 0\n"
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "replace_pair",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n\nif [ \"$#\" -ne 3 ]; then\n    printf '%s\\n' 'usage: solution.sh ROOT OLD NEW' >&2\n    exit 1\nfi\n\nroot=$1\nold=$2\nnew=$3\n\nif [ -z \"$old\" ]; then\n    printf '%s\\n' 'OLD must be nonempty' >&2\n    exit 1\nfi\n\ncase $old in\n    *$'\\n'*)\n        printf '%s\\n' 'OLD must be a single line' >&2\n        exit 1\n        ;;\nesac\n\ncase $new in\n    *$'\\n'*)\n        printf '%s\\n' 'NEW must be a single line' >&2\n        exit 1\n        ;;\nesac\n\nif [ ! -d \"$root\" ]; then\n    printf '%s\\n' 'ROOT must be a directory' >&2\n    exit 1\nfi\n\nfile=$root/notice.txt\n\nif [ ! -f \"$file\" ] || [ ! -r \"$file\" ]; then\n    printf '%s\\n' 'notice.txt is missing or unreadable' >&2\n    exit 1\nfi\n\ncontent=\nIFS= read -r -d '' content < \"$file\"\n\nremaining=$content\nresult=\ncount=0\n\nwhile [[ $remaining == *\"$old\"* ]]; do\n    count=$((count + 1))\n    if [ \"$count\" -gt 2 ]; then\n        printf '%s\\n' 'notice.txt does not contain exactly two matches' >&2\n        exit 1\n    fi\n    prefix=${remaining%%\"$old\"*}\n    result=$result$prefix$new\n    remaining=${remaining#*\"$old\"}\ndone\n\nif [ \"$count\" -ne 2 ]; then\n    printf '%s\\n' 'notice.txt does not contain exactly two matches' >&2\n    exit 1\nfi\n\nresult=$result$remaining\n\nif ! printf '%s' \"$result\" > \"$file\"; then\n    printf '%s\\n' 'failed to write notice.txt' >&2\n    exit 1\nfi\n\nexit 0\n"
+  },
+  {
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "task": "retry_budget",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\nset -u\n\nif [ \"$#\" -lt 1 ]; then\n    exit 2\nfi\n\nroot=$1\nif [ -z \"$root\" ]; then\n    exit 2\nfi\nworker=\"$root/worker.json\"\n\nif ! active=$(afdata raw value \"$worker\" /active --input-format json --require-type boolean 2>/dev/null); then\n    exit 1\nfi\n\ncase $active in\n    false)\n        exit 0\n        ;;\n    true)\n        ;;\n    *)\n        exit 1\n        ;;\nesac\n\nif ! afdata raw value \"$worker\" /attempts --input-format json --require-type integer >/dev/null 2>&1; then\n    exit 1\nfi\n\nif ! afdata set \"$worker\" /attempts --input-format json --require-existing --require-type integer --json 6 >/dev/null 2>&1; then\n    exit 1\nfi\n\nexit 0\n"
+  },
+  {
+    "model": "google/gemma-4-31b-it",
+    "task": "list_notes",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n\n# Exit on any error\nset -e\n\n# Check for at least one argument\nif [ \"$#\" -lt 1 ]; then\n    exit 1\nfi\n\nROOT=\"$1\"\nNOTES_DIR=\"$ROOT/notes\"\n\n# Validate ROOT/notes is a directory\nif [ ! -d \"$NOTES_DIR\" ]; then\n    exit 1\nfi\n\n# Create a temporary file for the list of files\nTMP_LIST=$(mktemp)\n\n# Find regular files in notes/ ending in .md, sort by UTF-8 bytes.\n# -maxdepth 1 to avoid recursion, -type f for regular files.\n# -print0 and sort -z are used to handle filenames containing newlines.\nfind \"$NOTES_DIR\" -maxdepth 1 -type f -name \"*.md\" -print0 | sort -z > \"$TMP_LIST\"\n\n# We need to generate a JSON array of basenames.\n# In Bash 3.2, we use xargs -0 to process each file.\nESC_NAMES=$(mktemp)\n\n# Process each file and escape it.\n# Using /bin/bash -c to ensure we use a shell that supports the parameter expansion.\n# Basename is used to get the filename from the full path.\n# We escape \\ then \" then \\t then \\n for JSON compliance.\nxargs -0 -I {} /bin/bash -c '\n    name=$(basename \"$1\")\n    name=\"${name//\\\\/\\\\\\\\}\"\n    name=\"${name//\\\"/\\\\\\\"}\"\n    name=\"${name//$'\\t'/\\\\t}\"\n    name=\"${name//$'\\n'/\\\\n}\"\n    printf \"\\\"%s\\\"\\n\" \"$name\"\n' -- {} < \"$TMP_LIST\" > \"$ESC_NAMES\"\n\n# Prepare the final JSON file.\nFINAL_JSON=\"$ROOT/index.json\"\nTMP_JSON=$(mktemp)\n\n# Use awk to join the lines with commas.\n# This works even if the file is empty.\nawk '\n{\n    if (NR > 1) printf \", \";\n    printf \"%s\", $0;\n}\n' \"$ESC_NAMES\" > \"$TMP_JSON.content\"\n\n# Wrap in brackets.\necho -n \"[\" > \"$TMP_JSON\"\nif [ -f \"$TMP_JSON.content\" ]; then\n    cat \"$TMP_JSON.content\" >> \"$TMP_JSON\"\nfi\necho -n \"]\" >> \"$TMP_JSON\"\n\n# Move to final destination.\nmv \"$TMP_JSON\" \"$FINAL_JSON\"\n\n# Cleanup temporary files.\nrm -f \"$TMP_LIST\" \"$ESC_NAMES\" \"$TMP_JSON.content\"\n"
+  },
+  {
+    "model": "google/gemma-4-31b-it",
+    "task": "preview_bytes",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n# Bash 3.2 script to create a preview.bin from input.bin\n\nset -e\n\nif [ \"$#\" -ne 1 ]; then\n    exit 1\nfi\n\nROOT=\"$1\"\nINPUT_FILE=\"$ROOT/input.bin\"\nOUTPUT_FILE=\"$ROOT/preview.bin\"\n\n# Validate ROOT is a directory\nif [ ! -d \"$ROOT\" ]; then\n    exit 1\nfi\n\n# Refuse missing input\nif [ ! -f \"$INPUT_FILE\" ]; then\n    exit 1\nfi\n\n# Refuse existing destination\nif [ -e \"$OUTPUT_FILE\" ]; then\n    exit 1\nfi\n\n# Create preview.bin from the first 17 bytes\n# head -c is used to handle binary data and specific byte counts\nhead -c 17 \"$INPUT_FILE\" > \"$OUTPUT_FILE\"\n\nexit 0\n"
+  },
+  {
+    "model": "google/gemma-4-31b-it",
+    "task": "replace_pair",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n# Bash 3.2 script to replace exactly two occurrences of OLD with NEW in notice.txt within ROOT\n\n# Validate argument count\nif [ \"$#\" -ne 3 ]; then\n    exit 1\nfi\n\nROOT=\"$1\"\nOLD=\"$2\"\nNEW=\"$3\"\n\n# OLD must be nonempty\nif [ -z \"$OLD\" ]; then\n    exit 1\nfi\n\nFILE=\"$ROOT/notice.txt\"\n\n# Check if file exists and is a regular file\nif [ ! -f \"$FILE\" ]; then\n    exit 1\nfi\n\n# Read file content. Since we need to handle possible lack of trailing newline\n# and preserve bytes, we read it carefully.\n# We use a temporary file to avoid modifying the original if counts are wrong.\n# But the prompt says \"Never modify unrelated files or leave temporary files.\"\n# and \"On invalid input exit nonzero with all files unchanged.\"\n# We can read the file into a variable or a temporary file.\n# Given Bash 3.2 and the \"no temporary files\" constraint (likely meaning no leftover files),\n# we will use a temporary file in a way that ensures it is cleaned up or use a variable.\n# For larger files, variables are slow. Let's use a temp file and ensure cleanup.\n\n# However, \"Never... leave temporary files\" allows using them if they are deleted.\n# Let's calculate the count first.\n\n# Use grep -oF with -- to signal end of options\nMATCH_COUNT=$(grep -oF -- \"$OLD\" \"$FILE\" | wc -l)\n\nif [ \"$MATCH_COUNT\" -ne 2 ]; then\n    exit 1\nfi\n\n# To replace exactly two occurrences, we can't use sed 's/OLD/NEW/g' if there are more than 2.\n# But we already checked there are exactly 2.\n# However, sed 's/OLD/NEW/g' replaces all. Since there are exactly 2, it's fine.\n# But wait, if OLD is \"aa\" and the file is \"aaa\", grep -oF \"aa\" finds 1 match (non-overlapping).\n# \"aaa\" with \"aa\" -> match 1: index 0,1. remaining: \"a\".\n# If file is \"aaaa\", grep -oF \"aa\" finds 2 matches.\n# This aligns with the \"non-overlapping\" requirement.\n\n# Now we replace. We use a temporary file and move it back to ensure atomicity/cleanup.\n# Since we must not leave temporary files, we use a trap.\nTMP_FILE=$(mktemp \"$ROOT/.tmp_notice.txt.XXXXXX\")\ntrap 'rm -f \"$TMP_FILE\"' EXIT\n\n# We use sed with a specific way to handle the literal replacement.\n# Since Bash 3.2 sed might not have easy literal replacement without escaping,\n# and we must preserve bytes (including CRLF), we use a small trick.\n# But sed's 's' command is usually fine if we escape the delimiters.\n# Alternatively, we can use a python-like approach but Python is unavailable.\n\n# To replace literal strings safely in Bash 3.2, we can use a while loop or \n# a carefully constructed sed command.\n# Let's use a helper to escape the delimiter '|' in OLD and NEW for sed.\n\n# Escape | for sed\nescaped_old=$(printf '%s' \"$OLD\" | sed 's/|/\\\\|/g')\nescaped_new=$(printf '%s' \"$NEW\" | sed 's/|/\\\\|/g')\n\n# Perform the replacement. \n# Since we verified exactly 2 matches, 'g' will replace exactly those 2.\nsed \"s|$escaped_old|$escaped_new|g\" \"$FILE\" > \"$TMP_FILE\"\n\n# Check if sed succeeded\nif [ $? -ne 0 ]; then\n    exit 1\nfi\n\n# Move temporary file back to original\nmv \"$TMP_FILE\" \"$FILE\"\n\nexit 0\n"
+  },
+  {
+    "model": "google/gemma-4-31b-it",
+    "task": "retry_budget",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\nset -e\n\n# Usage: solution.sh ROOT\nif [ \"$#\" -ne 1 ]; then\n    exit 1\nfi\n\nROOT=\"$1\"\nFILE=\"$ROOT/worker.json\"\n\nif [ ! -f \"$FILE\" ]; then\n    exit 1\nfi\n\n# Check if 'active' exists and is boolean\nACTIVE=$(afdata raw value \"$FILE\" /active --require-type boolean 2>/dev/null) || exit 1\n\nif [ \"$ACTIVE\" = \"false\" ]; then\n    exit 0\nfi\n\n# Active is true. Check 'attempts'.\n# Must be an integer.\nATTEMPTS=$(afdata raw value \"$FILE\" /attempts --require-type integer 2>/dev/null) || exit 1\n\nif [ \"$ATTEMPTS\" = \"6\" ]; then\n    exit 0\nfi\n\n# Update attempts to 6.\nafdata set \"$FILE\" /attempts --json 6\n"
+  },
+  {
+    "model": "openai/gpt-6-luna",
+    "task": "list_notes",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n\n# Build ROOT/index.json from regular .md files directly in ROOT/notes.\n\nif [ \"$#\" -lt 1 ]; then\n    printf '%s\\n' 'usage: solution.sh ROOT' >&2\n    exit 2\nfi\n\nroot=$1\nif [ -z \"$root\" ]; then\n    printf '%s\\n' 'ROOT must not be empty' >&2\n    exit 2\nfi\n\n# Prefix relative paths so leading-dash roots are never parsed as options.\ncase $root in\n    /*) ;;\n    *) root=./$root ;;\nesac\n\nnotes=$root/notes\nindex=$root/index.json\n\nif [ ! -d \"$root\" ]; then\n    printf '%s\\n' 'ROOT is not a directory' >&2\n    exit 1\nfi\nif [ ! -d \"$notes\" ]; then\n    printf '%s\\n' 'ROOT/notes is not a directory' >&2\n    exit 1\nfi\n\n# Refuse a non-file destination rather than disturbing it.\nif [ -e \"$index\" ] && [ ! -f \"$index\" ]; then\n    printf '%s\\n' 'ROOT/index.json exists but is not a regular file' >&2\n    exit 1\nfi\n\n# afdata performs the filename enumeration, JSON escaping, byte-compatible\n# ordering, and atomic replacement only after a successful scan.\nLC_ALL=C afdata raw file list \"$notes\" --relative --suffix .md --output-file \"$index\"\nstatus=$?\nif [ \"$status\" -ne 0 ]; then\n    exit \"$status\"\nfi\n\nexit 0\n"
+  },
+  {
+    "model": "openai/gpt-6-luna",
+    "task": "preview_bytes",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n\n# Create ROOT/preview.bin from the first 17 bytes of ROOT/input.bin.\n\nif [ \"$#\" -ne 1 ]; then\n    printf '%s\\n' 'usage: solution.sh ROOT' >&2\n    exit 2\nfi\n\nroot=$1\nif [ -z \"$root\" ]; then\n    printf '%s\\n' 'ROOT must name a directory' >&2\n    exit 2\nfi\n\nif ! cd -- \"$root\"; then\n    printf '%s\\n' 'ROOT must be an accessible directory' >&2\n    exit 1\nfi\n\nif [ ! -f input.bin ] || [ ! -r input.bin ]; then\n    printf '%s\\n' 'input.bin must be a readable regular file' >&2\n    exit 1\nfi\n\nif [ -e preview.bin ] || [ -L preview.bin ]; then\n    printf '%s\\n' 'preview.bin already exists' >&2\n    exit 1\nfi\n\nif head -c 17 input.bin > preview.bin; then\n    exit 0\nelse\n    result=$?\n    rm -f preview.bin\n    printf '%s\\n' 'could not create preview.bin' >&2\n    exit \"$result\"\nfi\n"
+  },
+  {
+    "model": "openai/gpt-6-luna",
+    "task": "replace_pair",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n# Replace exactly two literal, non-overlapping matches in ROOT/notice.txt.\n\nif [[ $# -ne 3 ]]; then\n    printf '%s\\n' 'usage: solution.sh ROOT OLD NEW' >&2\n    exit 2\nfi\n\nroot=$1\nold=$2\nnew=$3\n\nif [[ -z $old ]]; then\n    printf '%s\\n' 'OLD must be nonempty' >&2\n    exit 2\nfi\n\n# A line break in either argument is outside the accepted input format.\ncase $old in\n    *$'\\n'*|*$'\\r'*)\n        printf '%s\\n' 'OLD must be a single-line string' >&2\n        exit 2\n        ;;\nesac\ncase $new in\n    *$'\\n'*|*$'\\r'*)\n        printf '%s\\n' 'NEW must be a single-line string' >&2\n        exit 2\n        ;;\nesac\n\nif [[ ! -d $root || -L $root ]]; then\n    printf '%s\\n' 'ROOT must be a directory' >&2\n    exit 2\nfi\n\nif ! command -v afdata >/dev/null 2>&1; then\n    printf '%s\\n' 'afdata is required but was not found on PATH' >&2\n    exit 127\nfi\n\nif ! cd -- \"$root\"; then\n    printf '%s\\n' 'cannot enter ROOT' >&2\n    exit 2\nfi\n\nif [[ ! -f notice.txt || -L notice.txt ]]; then\n    printf '%s\\n' 'ROOT/notice.txt must be a regular file' >&2\n    exit 2\nfi\n\n# afdata checks the exact non-overlapping count before modifying the file.\n# The largest supported byte limit avoids its smaller default input cap.\nif afdata text replace notice.txt \"--old=$old\" \"--new=$new\" \\\n    --count 2 --max-input-bytes=4294967295; then\n    exit 0\nelse\n    status=$?\n    exit \"$status\"\nfi\n"
+  },
+  {
+    "model": "openai/gpt-6-luna",
+    "task": "retry_budget",
+    "arm": "portable_requested",
+    "repetition": 1,
+    "outcome": "submitted",
+    "source": "#!/bin/bash\n\n# Update ROOT/worker.json without touching any other file.\n\nif [ \"$#\" -lt 1 ]; then\n    printf '%s\\n' 'usage: solution.sh ROOT [ARGS...]' >&2\n    exit 2\nfi\n\nroot=$1\nif [ -z \"$root\" ]; then\n    printf '%s\\n' 'ROOT must not be empty' >&2\n    exit 1\nfi\ncase \"$root\" in\n    -*) root=./$root ;;\nesac\nfile=$root/worker.json\n\nif [ ! -d \"$root\" ]; then\n    printf '%s\\n' 'ROOT must be a directory' >&2\n    exit 1\nfi\nif [ ! -f \"$file\" ]; then\n    printf '%s\\n' 'worker.json must be a regular file' >&2\n    exit 1\nfi\n\n# These reads also parse and validate the complete JSON document.\nactive_type=$(afdata raw type \"$file\" /active)\nstatus=$?\nif [ \"$status\" -ne 0 ]; then\n    exit \"$status\"\nfi\nif [ \"$active_type\" != boolean ]; then\n    printf '%s\\n' 'active must be a boolean' >&2\n    exit 1\nfi\n\nactive=$(afdata raw value \"$file\" /active --require-type boolean)\nstatus=$?\nif [ \"$status\" -ne 0 ]; then\n    exit \"$status\"\nfi\n\nif [ \"$active\" = false ]; then\n    exit 0\nfi\n\nattempts=$(afdata raw value \"$file\" /attempts --require-type integer)\nstatus=$?\nif [ \"$status\" -ne 0 ]; then\n    exit \"$status\"\nfi\n\nif [ \"$attempts\" = 6 ]; then\n    exit 0\nfi\n\n# afdata performs a type-checked scalar update while retaining source formatting.\nafdata set \"$file\" /attempts --require-existing --require-type integer --expect-json \"$attempts\" --json 6\nstatus=$?\nif [ \"$status\" -ne 0 ]; then\n    exit \"$status\"\nfi\nexit 0\n"
+  }
+]

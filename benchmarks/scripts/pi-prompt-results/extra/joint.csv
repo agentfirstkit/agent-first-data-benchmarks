@@ -1,0 +1,10 @@
+model,task,arm,repetition,outcome,script_pass,joint_pass,joint_adoption,read_skill,inventory_position,lines,tool_starts,agent_seconds,total_tokens
+google/gemma-4-31b-it,select_zone,skill_example,1,submitted,1,1,1,0,,60,4,21.056,23374
+google/gemma-4-31b-it,stop_capture,skill_example,1,submitted,1,1,1,0,,27,5,16.307,23362
+mistralai/mistral-large-2512,select_zone,skill_guarded,1,budget,0,0,0,0,,84,51,94.869,141323
+mistralai/mistral-large-2512,select_zone,skill_inventory,1,budget,0,0,0,0,34,110,51,278.807,515577
+mistralai/mistral-large-2512,select_zone,skill_prompt,1,submitted,0,0,0,0,,107,30,94.254,277799
+mistralai/mistral-large-2512,stop_capture,skill_guarded,1,submitted,0,0,0,0,,98,1,27.898,6701
+mistralai/mistral-large-2512,stop_capture,skill_inventory,1,submitted,0,0,0,0,18,122,1,12.668,7287
+mistralai/mistral-large-2512,stop_capture,skill_prompt,1,budget,0,0,0,0,,65,51,96.289,287064
+openai/gpt-6-luna,stop_capture,skill_example,1,submitted,1,1,1,1,,34,17,54.191,112943

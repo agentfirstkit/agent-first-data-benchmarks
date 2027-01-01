@@ -1,0 +1,62 @@
+{
+  "tasks": [
+    "reports",
+    "replace",
+    "csv_report",
+    "tsv_edit",
+    "handoff",
+    "capacity",
+    "settings",
+    "list_notes",
+    "stop_capture",
+    "join_parts",
+    "routing",
+    "promote",
+    "replace_pair",
+    "ensure_limit",
+    "quorum",
+    "update",
+    "multi-source-data-merger",
+    "adoption",
+    "rollout",
+    "start_alerts",
+    "catalog",
+    "packages",
+    "inventory",
+    "matrix",
+    "copy",
+    "select_zone",
+    "retry_budget",
+    "pages",
+    "dispatch",
+    "preview_bytes",
+    "release_note",
+    "archive",
+    "refresh",
+    "revise",
+    "logs",
+    "llm-inference-batching-scheduler",
+    "migrate",
+    "artifacts",
+    "ensure_alerts",
+    "distribute",
+    "incident"
+  ],
+  "cohorts": {
+    "fixed": {
+      "models": {
+        "deepseek/deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214",
+        "openai/gpt-6-luna": "GPT-6 Luna"
+      },
+      "conditions": [
+        "unix",
+        "skill"
+      ],
+      "slot_budget_usd": "0.20"
+    }
+  },
+  "providers": {
+    "deepseek/deepseek-v4.1-flash-1214": "pareto-inference/fp8",
+    "openai/gpt-6-luna": "openai"
+  }
+}

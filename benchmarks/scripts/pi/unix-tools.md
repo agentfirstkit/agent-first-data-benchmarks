@@ -1,0 +1,2 @@
+Bash has builtins for control flow, literal prefix and suffix removal, and filename expansion. Keep data out of shell code. Quote paths and use printf for data.
+For example, in an empty scratch directory, set LC_ALL=C for byte sorting and use shopt -s dotglob nullglob to include hidden names and allow empty globs. Check file types. Use cat or head for plain bytes. awk and sed treat patterns as regular expressions. Check exit status and verify that the intended operation actually happened.

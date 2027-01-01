@@ -1,0 +1,16 @@
+model,condition,planned,scored,passed,mean_passed_usd,passed_usd,failed_usd,qualified,common_passed,common_mean_passed_usd
+anthropic/claude-haiku-5.5,unix,10,10,4,0.0099243450,0.0396973800,0.1159683050,False,2,0.0075888525
+anthropic/claude-haiku-5.5,skill,10,10,4,0.0090724325,0.0362897300,0.1132032900,False,2,0.0063609400
+anthropic/claude-haiku-5.5,remind,10,10,3,0.0115989650,0.0347968950,0.1198207250,False,2,0.0085359300
+deepseek/deepseek-v4.1-flash-1214,unix,10,10,7,0.0131851010,0.0922957070,0.0516164590,False,5,0.0154718542
+deepseek/deepseek-v4.1-flash-1214,skill,10,10,6,0.0111292610,0.0667755660,0.0656173650,False,5,0.0096118964
+deepseek/deepseek-v4.1-flash-1214,remind,10,10,8,0.0100943232,0.0807545860,0.0265427280,False,5,0.0094791396
+google/gemini-helium,unix,10,10,0,,0.0000000000,0.2524160250,False,0,
+google/gemini-helium,skill,10,10,0,,0.0000000000,0.1912287750,False,0,
+google/gemini-helium,remind,10,10,0,,0.0000000000,0.1714818000,False,0,
+google/gemma-4-31b-it,unix,10,10,0,,0.0000000000,0.0999922050,False,0,
+google/gemma-4-31b-it,skill,10,10,0,,0.0000000000,0.1111888710,False,0,
+google/gemma-4-31b-it,remind,10,10,1,0.0116876640,0.0116876640,0.1549359910,False,0,
+openai/gpt-6-luna,unix,10,10,4,0.0118825038,0.0475300150,0.0837809900,False,3,0.0112442467
+openai/gpt-6-luna,skill,10,10,7,0.0118689564,0.0830826950,0.0265410850,False,3,0.0117168400
+openai/gpt-6-luna,remind,10,10,8,0.0067874975,0.0542999800,0.0408239600,False,3,0.0089859567
