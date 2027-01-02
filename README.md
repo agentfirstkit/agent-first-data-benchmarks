@@ -2,6 +2,8 @@
 
 Cross-platform, receipt-verified benchmarks for [Agent-First Data (`afdata`)](https://github.com/agentfirstkit/agent-first-data) — measuring strict pass rate, silent file corruption, LLM inference cost, output/thinking tokens, script size, and wall-clock time across **Linux Bash 5.2**, **macOS Zsh 5.9**, and **Windows PowerShell 5.1**.
 
+> **Version tested:** a pre-release build of `afdata` v1.0.0 (results committed 2027-01-01, before the release). Three sessions were re-run on a later build with fixes. v1.0.0 and later releases have not been re-measured.
+
 ## Headline results: 41 tasks · 678 sessions · 3 real OS VMs · 3 models
 
 | Metric | Native Shell | With `afdata` | Change |
